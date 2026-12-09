@@ -2,9 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocTelemetryIsland from '../components/SocTelemetryIsland';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const projetosHref = `${base}/projetos`;
-const eventosHref = `${base}/eventos`;
+const projetosHref = './projetos/';
+const eventosHref = './eventos/';
 ---
 
 <BaseLayout
