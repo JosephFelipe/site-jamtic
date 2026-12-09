@@ -20,16 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js LTS
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
+        uses: actions/checkout@v6
 
       - name: Install, build, and upload Astro site
-        uses: withastro/action@v3
+        uses: withastro/action@v6
         with:
           node-version: 'lts/*'
 
@@ -42,4 +36,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
