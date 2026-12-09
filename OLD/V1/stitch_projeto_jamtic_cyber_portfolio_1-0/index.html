@@ -1,0 +1,1005 @@
+<!DOCTYPE html><html class="dark scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Projeto Jamtic | TI, Infraestrutura &amp; Cibersegurança</title>
+<!-- 
+    ========================================================================
+    [SECURITY HEADERS POLICY - RECOMENDAÇÃO NGINX / APACHE / CLOUDFLARE]
+    Configurações recomendadas para ambiente corporativo / Zero Trust:
+    
+    1. Content-Security-Policy (CSP):
+       default-src 'self'; 
+       script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; 
+       style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
+       font-src 'self' https://fonts.gstatic.com; 
+       img-src 'self' data: https:;
+       frame-ancestors 'none';
+       base-uri 'self';
+       form-action 'self';
+       
+    2. Strict-Transport-Security (HSTS):
+       Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+       
+    3. X-Frame-Options:
+       X-Frame-Options: DENY
+       
+    4. X-Content-Type-Options:
+       X-Content-Type-Options: nosniff
+       
+    5. Referrer-Policy:
+       Referrer-Policy: strict-origin-when-cross-origin
+       
+    6. Permissions-Policy:
+       Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()
+    ========================================================================
+  -->
+<meta content="nosniff" http-equiv="X-Content-Type-Options">
+<meta content="strict-origin-when-cross-origin" name="referrer">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              black: '#080c14',
+              darker: '#0d1322',
+              card: '#111a2e',
+              border: '#1e2d4a',
+              neon: '#00ff9d',
+              cyan: '#00e5ff',
+              alert: '#ff5e00',
+              purple: '#9d4edd',
+              text: '#94a3b8'
+            }
+          },
+          fontFamily: {
+            mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Fonts: JetBrains Mono & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+    /* Scanline overlay effect */
+    .scanline {
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0, 0, 0, 0.35) 50%,
+        rgba(0, 0, 0, 0.35)
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Terminal blinking cursor */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s infinite;
+    }
+
+    /* Custom glowing scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080c14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2d4a;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00ff9d;
+    }
+
+    /* Smooth popup animation */
+    .soc-window-transition {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Writing mode for lateral badge */
+    .vertical-rl {
+      writing-mode: vertical-rl;
+    }
+
+    /* Highlight pulse for the bottom section */
+    @keyframes highlightPulse {
+      0%, 100% { border-color: rgba(30, 45, 74, 1); box-shadow: 0 0 0 transparent; }
+      50% { border-color: rgba(0, 255, 157, 0.8); box-shadow: 0 0 25px rgba(0, 255, 157, 0.25); }
+    }
+    .section-highlight {
+      animation: highlightPulse 2s ease-in-out 3;
+    }
+  </style>
+</head>
+<body class="bg-cyber-black text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-cyber-neon selection:text-black relative">
+<!-- Subtle Background Grid & Glow -->
+<div class="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#1e2d4a_1px,transparent_1px)] [background-size:24px_24px] z-0"></div>
+<div class="fixed top-0 left-1/3 w-[500px] h-[500px] bg-cyber-cyan/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+<div class="fixed bottom-10 right-1/4 w-[400px] h-[400px] bg-cyber-neon/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+<!-- ================= TOP NAVIGATION (MULTIPÁGINAS) ================= -->
+<header class="sticky top-0 z-40 w-full border-b border-cyber-border/80 bg-cyber-black/95 backdrop-blur-md">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+<!-- Brand / Logo -->
+<a class="flex items-center gap-3 group focus:outline-none focus:ring-1 focus:ring-cyber-neon rounded px-1" href="index.html">
+<div class="w-9 h-9 rounded border border-cyber-neon/40 bg-cyber-card flex items-center justify-center text-cyber-neon font-mono text-sm font-bold shadow-[0_0_12px_rgba(0,255,157,0.2)] group-hover:border-cyber-neon transition-colors">
+          &gt;_
+        </div>
+<div class="flex flex-col">
+<span class="font-mono font-bold tracking-wider text-slate-100 group-hover:text-cyber-neon transition-colors">
+            PROJETO_JAMTIC<span class="text-cyber-neon cursor-blink">_</span>
+</span>
+<span class="text-[10px] font-mono text-cyber-text tracking-widest uppercase">SecOps &amp; Infra Lab</span>
+</div>
+</a>
+<!-- Desktop Navigation Menu (Links Multipáginas Funcionais) -->
+<nav aria-label="Navegação Principal" class="hidden md:flex items-center space-x-1 lg:space-x-2 font-mono text-xs">
+<!-- 01.// Home (Ativo com indicador) -->
+<a class="px-3 py-1.5 rounded text-cyber-neon bg-cyber-card border border-cyber-neon/30 shadow-[0_0_8px_rgba(0,255,157,0.15)] flex items-center gap-1.5 focus:outline-none focus:ring-1 focus:ring-cyber-neon" href="index.html">
+<span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-pulse"></span>
+<span class="">01.//Home</span>
+</a>
+<!-- 02.// Projetos & Leituras -->
+<a class="px-3 py-1.5 text-cyber-text hover:text-cyber-neon hover:bg-cyber-card rounded transition-colors focus:outline-none focus:ring-1 focus:ring-cyber-neon" href="projetos.html">
+          02.//Projetos_&amp;_Leituras
+        </a>
+<!-- 03.// Eventos & Cursos -->
+<a class="px-3 py-1.5 text-cyber-text hover:text-cyber-neon hover:bg-cyber-card rounded transition-colors focus:outline-none focus:ring-1 focus:ring-cyber-neon" href="#eventos">
+          03.//Eventos_&amp;_Cursos
+        </a>
+<!-- 04.// Telemetria SOC (Âncora direta) -->
+
+</nav>
+<!-- Action & System Status -->
+<div class="flex items-center gap-3">
+<!-- Botão Atalho SOC Fingerprint Widget -->
+
+<!-- System Security Pill -->
+<div class="hidden sm:flex items-center gap-2 text-[11px] font-mono border border-cyber-neon/30 bg-cyber-neon/5 px-2.5 py-1 rounded text-cyber-neon">
+<span class="w-1.5 h-1.5 rounded-full bg-cyber-neon"></span>
+          STATUS: SEGURO
+        </div>
+<!-- Mobile Menu Toggle Button -->
+<button aria-label="Abrir Menu" class="md:hidden p-2 text-cyber-text hover:text-cyber-neon rounded hover:bg-cyber-card focus:outline-none" id="mobile-menu-btn">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden border-t border-cyber-border bg-cyber-black/98 px-4 pt-3 pb-4 space-y-2 font-mono text-sm" id="mobile-menu">
+<a class="block px-3 py-2 rounded text-cyber-neon bg-cyber-card border-l-2 border-cyber-neon" href="index.html">01.// Home (Atual)</a>
+<a class="block px-3 py-2 rounded text-cyber-text hover:text-cyber-neon hover:bg-cyber-card" href="projetos.html">02.// Projetos &amp; Leituras</a>
+<a class="block px-3 py-2 rounded text-cyber-text hover:text-cyber-neon hover:bg-cyber-card" href="#eventos">03.// Eventos &amp; Cursos</a>
+
+
+</div>
+</header>
+<!-- ================= MAIN LAYOUT (CENTRALIZADO & AMPLO MAX-W-6XL) ================= -->
+<main class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 flex-1 space-y-14 relative z-10">
+<!-- 1. HERO / SOBRE MIM SECTION -->
+<section class="border border-cyber-border rounded-xl p-6 sm:p-10 bg-cyber-darker/70 relative overflow-hidden backdrop-blur-md shadow-2xl" id="hero">
+<!-- Glow decorativo superior -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-cyber-neon/10 via-cyber-cyan/5 to-transparent rounded-bl-full pointer-events-none"></div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-6 font-mono text-xs">
+<div class="flex items-center gap-2 text-cyber-neon">
+<span class="inline-block w-2 h-2 rounded-full bg-cyber-neon animate-pulse"></span>
+<span class="">SEC_ID: #7741-B</span>
+<span class="text-cyber-border">|</span>
+<span class="text-cyber-text">HOST_UPTIME: 99.98%</span>
+</div>
+<div class="text-[11px] font-mono text-slate-400 bg-cyber-black/70 px-2.5 py-1 rounded border border-cyber-border/70">
+          NODE: sec-br-primary // TLS 1.3
+        </div>
+</div>
+<div class="space-y-6">
+<div>
+<span class="text-xs font-mono uppercase tracking-widest text-cyber-cyan block mb-2">// ESPECIALISTA EM DEFENSA &amp; ARQUITETURA</span>
+<h1 class="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white font-mono leading-tight">
+            Engenharia de Infraestrutura &amp; <br class="hidden sm:inline">
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-neon via-cyber-cyan to-cyber-neon">Defesa Cibernética</span><span class="text-cyber-neon cursor-blink">_</span>
+</h1>
+</div>
+<p class="text-cyber-text text-sm sm:text-base leading-relaxed max-w-3xl font-sans">
+          Olá, sou o idealizador do <strong>Projeto Jamtic</strong>. Especialista em infraestrutura de TI resiliente, automação de segurança, cloud hardening e monitoramento contínuo de vulnerabilidades. Focado na arquitetura de ecossistemas corporativos operando sob os pilares do <em>Zero Trust</em>, conformidade rigorosa e <em>Secure by Design</em>.
+        </p>
+<!-- Core Competencies Badges / Skills Pills -->
+<div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+<span class="px-3 py-1.5 bg-cyber-card border border-cyber-border hover:border-cyber-neon/40 text-slate-300 rounded transition-colors">Infraestrutura Linux / Unix</span>
+<span class="px-3 py-1.5 bg-cyber-card border border-cyber-border hover:border-cyber-cyan/40 text-slate-300 rounded transition-colors">Cloud Hardening &amp; SecOps</span>
+<span class="px-3 py-1.5 bg-cyber-card border border-cyber-border hover:border-cyber-neon/40 text-slate-300 rounded transition-colors">Firewalls NGFW &amp; SIEM (ELK/Wazuh)</span>
+<span class="px-3 py-1.5 bg-cyber-card border border-cyber-neon/40 text-cyber-neon rounded transition-colors shadow-[0_0_10px_rgba(0,255,157,0.1)]">Zero Trust Architecture</span>
+<span class="px-3 py-1.5 bg-cyber-card border border-cyber-cyan/40 text-cyber-cyan rounded transition-colors">Threat Hunting &amp; Incident Triage</span>
+<span class="px-3 py-1.5 bg-cyber-card border border-cyber-border hover:border-cyber-alert/40 text-slate-300 rounded transition-colors">DevSecOps Pipeline Guard</span>
+</div>
+<!-- Professional Links (LinkedIn, GitHub, Credly) -->
+<div class="pt-6 border-t border-cyber-border/70 flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-3">
+<span class="text-xs font-mono text-cyber-text mr-1">CONEXÕES_VERIFICADAS:</span>
+<!-- LinkedIn -->
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyber-card hover:bg-cyber-card/80 border border-cyber-border hover:border-cyber-cyan text-xs font-mono text-slate-200 transition-all group shadow-sm focus:outline-none focus:ring-1 focus:ring-cyber-cyan" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4 text-cyber-cyan group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+<path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.44a1.64 1.64 0 0 0-1.64 1.63 1.64 1.64 0 0 0 1.64 1.63 1.64 1.64 0 0 0 1.63-1.63c0-.9-.73-1.63-1.63-1.63Z"></path>
+</svg>
+<span class="">LinkedIn</span>
+</a>
+<!-- GitHub -->
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyber-card hover:bg-cyber-card/80 border border-cyber-border hover:border-cyber-neon text-xs font-mono text-slate-200 transition-all group shadow-sm focus:outline-none focus:ring-1 focus:ring-cyber-neon" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4 text-cyber-neon group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+</svg>
+<span class="">GitHub</span>
+</a>
+<!-- Credly / Certificações -->
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyber-card hover:bg-cyber-card/80 border border-cyber-border hover:border-cyber-alert text-xs font-mono text-slate-200 transition-all group shadow-sm focus:outline-none focus:ring-1 focus:ring-cyber-alert" href="https://credly.com" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4 text-cyber-alert group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+</svg>
+<span class="">Credly_Badges</span>
+</a>
+</div>
+<div class="text-[11px] font-mono text-cyber-text">
+<span class="">CHAVE PGP: </span>
+<span class="text-cyber-neon font-bold">4B89 DA71 F912</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. BANNER / TEASER DE PROJETOS & LEITURAS (DESTAQUE CENTRAL) -->
+<section class="border border-cyber-border rounded-xl p-6 sm:p-8 bg-gradient-to-r from-cyber-card via-cyber-darker to-cyber-card relative overflow-hidden shadow-lg group hover:border-cyber-neon/40 transition-colors">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+<div class="space-y-2 max-w-2xl">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-cyber-neon"></span>
+<span class="text-xs font-mono uppercase tracking-wider text-cyber-neon">REPOSITÓRIO CENTRAL &amp; WHITE PAPERS</span>
+</div>
+<h2 class="text-xl sm:text-2xl font-bold font-mono text-white">
+            Explorar Repositório de Projetos &amp; Leituras Técnicas
+          </h2>
+<p class="text-xs sm:text-sm text-cyber-text font-sans">
+            Acesse diagramas de arquitetura, scripts de automação Ansible/Terraform, blueprints de hardening e relatórios detalhados de laboratório (SIEM, WireGuard, Active Directory e DevSecOps).
+          </p>
+</div>
+<div class="shrink-0">
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-cyber-neon text-cyber-black font-mono font-bold text-xs tracking-wider uppercase hover:bg-cyber-cyan transition-all shadow-[0_0_15px_rgba(0,255,157,0.3)] hover:shadow-[0_0_20px_rgba(0,229,255,0.4)]" href="projetos.html">
+<span class="">Ver Todos os Projetos</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+</div>
+<!-- Background subtle deco -->
+<div class="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-cyber-neon/5 to-transparent pointer-events-none"></div>
+</section>
+<!-- 3. SEÇÃO EVENTOS E CURSOS -->
+<section class="space-y-6" id="eventos">
+<div class="flex items-center justify-between border-b border-cyber-border pb-3">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 bg-cyber-cyan rounded-none rotate-45"></span>
+<h2 class="text-xl font-bold font-mono text-white tracking-wide">
+            CALENDÁRIO_DE_EVENTOS_&amp;_CURSOS
+          </h2>
+</div>
+<span class="text-xs font-mono text-cyber-cyan">CRONOGRAMA 2025 // SLOTS DISPONÍVEIS</span>
+</div>
+<div class="space-y-4 font-mono">
+<!-- Evento 1 -->
+<div class="border border-cyber-border bg-cyber-darker/80 p-5 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-cyber-cyan/60 hover:bg-cyber-darker transition-all shadow-sm group">
+<div class="space-y-2 max-w-3xl">
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-cyber-neon/10 text-cyber-neon border border-cyber-neon/30">CONFIRMADO</span>
+<span class="text-xs text-cyber-text">18 MAIO, 2025 • 19:30 BRT</span>
+<span class="text-xs text-cyber-border hidden sm:inline">•</span>
+<span class="text-xs text-slate-400 hidden sm:inline">VIRTUAL LAB / LIVE</span>
+</div>
+<h3 class="text-base font-bold text-white group-hover:text-cyber-cyan transition-colors">Workshop: Hardening de Servidores Linux &amp; Auditoria Lynis</h3>
+<p class="text-xs text-cyber-text font-sans leading-relaxed">
+              Hands-on focado em ambiente de produção: implementação de SELinux em enforcing, auditoria automatizada com Lynis score &gt; 80, configuração de SSH via chaves de hardware FIDO2 e restrição de superfícies de ataque em kernels Linux corporativos.
+            </p>
+</div>
+<div class="md:text-right shrink-0">
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs bg-cyber-card border border-cyber-border hover:border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan/10 transition-all" href="#eventos">
+<span class="">Inscrever-se</span>
+<span class="">→</span>
+</a>
+</div>
+</div>
+<!-- Evento 2 -->
+<div class="border border-cyber-border bg-cyber-darker/80 p-5 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-cyber-alert/60 hover:bg-cyber-darker transition-all shadow-sm group">
+<div class="space-y-2 max-w-3xl">
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-cyber-alert/10 text-cyber-alert border border-cyber-alert/30">ABERTO</span>
+<span class="text-xs text-cyber-text">04 JUNHO, 2025 • 20:00 BRT</span>
+<span class="text-xs text-cyber-border hidden sm:inline">•</span>
+<span class="text-xs text-slate-400 hidden sm:inline">WEBINAR TÉCNICO</span>
+</div>
+<h3 class="text-base font-bold text-white group-hover:text-cyber-alert transition-colors">Webinar: Resposta a Incidentes de Ransomware em Redes Corporativas</h3>
+<p class="text-xs text-cyber-text font-sans leading-relaxed">
+              Demonstração forense prática do ciclo de vida de um incidente: técnicas de isolamento imediato de hosts infectados, identificação e encerramento de conexões C2 (Command &amp; Control), mitigação de persistência e restauração segura de backups imutáveis.
+            </p>
+</div>
+<div class="md:text-right shrink-0">
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs bg-cyber-card border border-cyber-border hover:border-cyber-alert text-cyber-alert hover:bg-cyber-alert/10 transition-all" href="#eventos">
+<span class="">Acessar Link</span>
+<span class="">→</span>
+</a>
+</div>
+</div>
+<!-- Evento 3 -->
+<div class="border border-cyber-border bg-cyber-darker/80 p-5 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-cyber-neon/60 hover:bg-cyber-darker transition-all shadow-sm group">
+<div class="space-y-2 max-w-3xl">
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-cyber-neon/10 text-cyber-neon border border-cyber-neon/30">TREINAMENTO IMERSIVO</span>
+<span class="text-xs text-cyber-text">12 JULHO, 2025 • 40 HORAS</span>
+<span class="text-xs text-cyber-border hidden sm:inline">•</span>
+<span class="text-xs text-slate-400 hidden sm:inline">SOC ANALYST TIER 1</span>
+</div>
+<h3 class="text-base font-bold text-white group-hover:text-cyber-neon transition-colors">Curso Prático: SOC Analyst Tier 1 &amp; Análise de Logs</h3>
+<p class="text-xs text-cyber-text font-sans leading-relaxed">
+              Formação prática completa abordando a taxonomia do framework MITRE ATT&amp;CK, criação de regras Sigma para SIEM, análise de tráfego malicioso em PCAPs e triage acelerada de alertas com plataformas EDR em cenários reais de ameaça.
+            </p>
+</div>
+<div class="md:text-right shrink-0">
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs bg-cyber-card border border-cyber-border hover:border-cyber-neon text-cyber-neon hover:bg-cyber-neon/10 transition-all" href="#eventos">
+<span class="">Ementa Completa</span>
+<span class="">→</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= 4. NOVA SEÇÃO DEDICADA: CONSOLE DE TELEMETRIA & FINGERPRINT SOC ================= -->
+<section class="border border-cyber-border rounded-xl p-6 sm:p-8 bg-cyber-darker/90 backdrop-blur-md relative overflow-hidden transition-all duration-500 shadow-2xl" id="soc-terminal-section">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-cyber-border pb-4 mb-6">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-neon opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-cyber-neon"></span>
+</span>
+<span class="text-xs font-mono font-bold uppercase tracking-wider text-cyber-neon">ESTAÇÃO DE ANÁLISE PASSIVA LOCAL // ZERO-KNOWLEDGE</span>
+</div>
+<h2 class="text-xl sm:text-2xl font-bold font-mono text-white flex items-center gap-2">
+<span class="">CONSOLE DE TELEMETRIA &amp; FINGERPRINT SOC</span>
+</h2>
+<p class="text-xs text-cyber-text font-mono">
+          Visualização detalhada em tempo real. Esta central armazena e expõe o relatório técnico completo do ambiente cliente sem transmissão externa.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-2 shrink-0">
+<!-- Botão para reativar o botão lateral caso o usuário queira -->
+<button class="px-3 py-1.5 rounded text-xs font-mono bg-cyber-card hover:bg-cyber-card/80 border border-cyber-neon/40 hover:border-cyber-neon text-cyber-neon transition-all flex items-center gap-1.5 focus:outline-none" id="btn-reactivate-lateral">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M13 5l7 7-7 7M5 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Reativar Badge Lateral</span>
+</button>
+<button class="px-3 py-1.5 rounded text-xs font-mono bg-cyber-card hover:bg-cyber-card/80 border border-cyber-cyan/40 hover:border-cyber-cyan text-cyber-cyan transition-all flex items-center gap-1.5 focus:outline-none" id="btn-refresh-section-fp">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Re-executar Sonda</span>
+</button>
+</div>
+</div>
+<!-- Grade com Métricas Completas de Telemetria SOC -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs">
+<!-- Card 1: Canal de Rede -->
+<div class="bg-cyber-card/80 border border-cyber-border rounded-lg p-4 space-y-2">
+<div class="flex items-center justify-between text-cyber-text text-[11px] pb-1 border-b border-cyber-border/50">
+<span class="">CANAL_REDE // CONEXÃO</span>
+<span class="text-cyber-cyan font-bold" id="sec-connection-type">4G</span>
+</div>
+<div class="space-y-1 text-slate-300">
+<div class="flex justify-between">
+<span class="text-slate-400">Protocolo:</span>
+<span class="text-cyber-neon" id="sec-protocol">HTTPS / TLS 1.3</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-400">RTT Estimado:</span>
+<span class="text-slate-200" id="sec-rtt">Rápido (&lt;20ms)</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Navegador -->
+<div class="bg-cyber-card/80 border border-cyber-border rounded-lg p-4 space-y-2">
+<div class="flex items-center justify-between text-cyber-text text-[11px] pb-1 border-b border-cyber-border/50">
+<span class="">NAVEGADOR_IDENTIFICADO</span>
+<span class="text-cyber-neon font-bold" id="sec-browser">Opera</span>
+</div>
+<div class="space-y-1">
+<span class="text-slate-400 block text-[10px]">User-Agent:</span>
+<div class="text-[10px] text-slate-300 bg-cyber-black/70 p-2 rounded border border-cyber-border/50 break-all leading-relaxed" id="sec-user-agent">Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 OPR/136.0.0.0</div>
+</div>
+</div>
+<!-- Card 3: Sistema & Hardware -->
+<div class="bg-cyber-card/80 border border-cyber-border rounded-lg p-4 space-y-2">
+<div class="flex items-center justify-between text-cyber-text text-[11px] pb-1 border-b border-cyber-border/50">
+<span class="">SISTEMA_&amp;_HARDWARE</span>
+<span class="text-cyber-cyan font-bold" id="sec-os">GNU/Linux</span>
+</div>
+<div class="space-y-1 text-slate-300">
+<div class="flex justify-between">
+<span class="text-slate-400">Cores de CPU:</span>
+<span class="text-slate-100" id="sec-cores">20 núcleos lógicos</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-400">Memória Estimada:</span>
+<span class="text-slate-100" id="sec-memory">~32 GB RAM</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Resolução de Tela & Display -->
+<div class="bg-cyber-card/80 border border-cyber-border rounded-lg p-4 space-y-2">
+<div class="flex items-center justify-between text-cyber-text text-[11px] pb-1 border-b border-cyber-border/50">
+<span class="">RESOLUÇÃO_DE_TELA</span>
+<span class="text-white" id="sec-resolution">1280 x 2263 px (Viewport)</span>
+</div>
+<div class="space-y-1 text-slate-300">
+<div class="flex justify-between">
+<span class="text-slate-400">Device Pixel Ratio:</span>
+<span class="text-slate-100" id="sec-dpr">1.00x</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-400">Profundidade Cores:</span>
+<span class="text-slate-100" id="sec-colordepth">24 bits bits</span>
+</div>
+</div>
+</div>
+<!-- Card 5: Fuso & Locale -->
+<div class="bg-cyber-card/80 border border-cyber-border rounded-lg p-4 space-y-2">
+<div class="flex items-center justify-between text-cyber-text text-[11px] pb-1 border-b border-cyber-border/50">
+<span class="">FUSO_HORÁRIO_&amp;_LOCALE</span>
+<span class="text-cyber-alert font-bold" id="sec-tz">America/Sao_Paulo</span>
+</div>
+<div class="space-y-1 text-slate-300">
+<div class="flex justify-between">
+<span class="text-slate-400">Idiomas Aceitos:</span>
+<span class="text-slate-100" id="sec-language">pt-BR, en-US, en</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-400">Do Not Track (DNT):</span>
+<span class="text-slate-200" id="sec-dnt">ATIVO (1)</span>
+</div>
+</div>
+</div>
+<!-- Card 6: Entropia & Segurança -->
+<div class="bg-cyber-card/80 border border-cyber-border rounded-lg p-4 space-y-2">
+<div class="flex items-center justify-between text-cyber-text text-[11px] pb-1 border-b border-cyber-border/50">
+<span class="">SECURITY_FLAGS &amp; CANVAS</span>
+<span class="text-cyber-neon font-bold" id="sec-canvas-status">HASH: EEE13A46</span>
+</div>
+<div class="space-y-1 text-slate-300">
+<div class="flex justify-between">
+<span class="text-slate-400">Suporte a Cookies:</span>
+<span class="text-cyber-neon" id="sec-cookies">HABILITADO</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-400">Touch Interface:</span>
+<span class="text-slate-200" id="sec-touch">NÃO</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Banner Checksum Consolidado -->
+<div class="mt-4 p-4 rounded-lg bg-cyber-black border border-cyber-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded border border-cyber-neon/40 bg-cyber-darker flex items-center justify-center text-cyber-neon text-xs shrink-0">
+            #
+          </div>
+<div>
+<span class="text-[10px] text-cyber-text uppercase tracking-widest block">IDENTIFICADOR SINTÉTICO (ZERO STORAGE SHA-256 SIMULADO)</span>
+<code class="text-xs sm:text-sm text-cyber-neon font-bold break-all" id="sec-hash">SEC-AD554683-2A8DEF1B</code>
+</div>
+</div>
+<div class="flex items-center gap-2 text-[11px] text-cyber-text bg-cyber-card px-3 py-1.5 rounded border border-cyber-border shrink-0">
+<span class="w-2 h-2 rounded-full bg-cyber-neon"></span>
+<span class="">CLIENT_ISOLATED: 100% SEGURO</span>
+</div>
+</div>
+</section>
+</main>
+<!-- ================= FOOTER ================= -->
+<footer class="border-t border-cyber-border bg-cyber-darker/90 py-8 px-4 sm:px-6 lg:px-8 mt-12 font-mono text-xs">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-cyber-text">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-cyber-neon"></span>
+<span class="">Projeto Jamtic © 2025. Arquitetura Segura &amp; Infraestrutura Crítica.</span>
+</div>
+<div class="flex flex-wrap items-center gap-4 text-[11px]">
+<span class="text-slate-400">Ambiente: Produção</span>
+<span class="">•</span>
+<span class="text-slate-400">Proteção: CSP / X-XSS / Zero-Trust</span>
+<span class="">•</span>
+<a class="text-cyber-neon hover:underline" href="#hero">Voltar ao topo ↑</a>
+</div>
+</div>
+</footer>
+<!-- ================= 1. BOTÃO FLUTUANTE LATERAL (FLOATING ACTION BUTTON / BADGE LATERAL) ================= -->
+<!-- Fixo no centro-direito da tela (sticky/fixed lateral), acompanha o scroll com suavidade e desliza ao hover -->
+<aside aria-label="Widget Lateral SOC" class="fixed right-0 top-1/2 -translate-y-1/2 z-40 transition-all duration-300 transform translate-x-1 hover:translate-x-0" id="soc-lateral-dock">
+<button class="flex items-center gap-2 bg-cyber-darker/95 hover:bg-cyber-card border-l-2 border-y border-cyber-neon hover:border-cyber-cyan pl-3 pr-2.5 py-4 rounded-l-xl shadow-[0_0_20px_rgba(0,255,157,0.35)] backdrop-blur-md group cursor-pointer focus:outline-none focus:ring-1 focus:ring-cyber-neon" id="soc-lateral-btn" title="Abrir Console de Telemetria e Fingerprint SOC">
+<!-- Radar / LED Pulsante néon -->
+<div class="flex flex-col items-center gap-2">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-neon opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-cyber-neon shadow-[0_0_8px_#00ff9d]"></span>
+</span>
+<!-- Ícone Hacker Shield / Terminal -->
+<svg class="w-4 h-4 text-cyber-cyan group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 2l8 4v6c0 5.25-3.5 10.15-8 11.5-4.5-1.35-8-6.25-8-11.5V6l8-4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+<path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<!-- Texto Vertical de Alta Visibilidade -->
+<div class="flex flex-col items-center">
+<span class="vertical-rl font-mono text-[11px] font-bold tracking-widest text-slate-200 group-hover:text-cyber-neon uppercase transition-colors select-none py-1">
+          SOC TELEMETRIA // FINGERPRINT
+        </span>
+</div>
+<!-- Seta Indicativa sutil -->
+<div class="text-cyber-neon text-xs font-mono opacity-80 group-hover:opacity-100 transition-opacity">
+        «
+      </div>
+</button>
+</aside>
+<!-- ================= 2. MODAL / JANELA TERMINAL HACKER FLUTUANTE ================= -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-cyber-black/80 backdrop-blur-sm hidden soc-window-transition" id="soc-terminal-modal-overlay">
+<div class="w-full max-w-2xl max-h-[90vh] bg-cyber-darker/98 border border-cyber-border rounded-xl shadow-[0_15px_45px_rgba(0,0,0,0.9)] backdrop-blur-xl flex flex-col overflow-hidden soc-window-transition" id="soc-terminal-modal">
+<!-- Barra Superior Autêntica de Terminal (Unix / Kali Style) -->
+<div class="bg-cyber-card/95 px-4 py-3 border-b border-cyber-border flex items-center justify-between select-none">
+<div class="flex items-center gap-2">
+<!-- Botões Unix Window Control -->
+<button class="w-3 h-3 rounded-full bg-red-500 hover:bg-red-600 transition-colors focus:outline-none" id="soc-btn-close-dot" title="Fechar modal e ocultar lateral"></button>
+<button class="w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-600 transition-colors focus:outline-none" id="soc-btn-minimize" title="Minimizar janela"></button>
+<button class="w-3 h-3 rounded-full bg-cyber-neon hover:opacity-80 transition-colors focus:outline-none" title="Sessão Segura"></button>
+<span class="ml-2 font-mono text-xs text-slate-300 truncate font-semibold">root@jamtic-soc: ~# ./fingerprint_telemetry.sh</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-mono text-cyber-neon bg-cyber-neon/10 px-2 py-0.5 rounded border border-cyber-neon/30 hidden sm:inline">CLIENT_ONLY</span>
+<!-- Botão Evidente de Fechar -->
+<button class="px-2.5 py-1 rounded bg-red-500/10 hover:bg-red-500/20 border border-red-500/40 hover:border-red-500 text-red-400 font-mono text-xs transition-colors flex items-center gap-1.5 focus:outline-none" id="soc-btn-close" title="Fechar e ocultar botão lateral">
+<span class="">✕ FECHAR [ESC]</span>
+</button>
+</div>
+</div>
+<!-- Conteúdo do Terminal / Scanlines & Telemetria -->
+<div class="p-5 overflow-y-auto space-y-3 font-mono text-xs max-h-[calc(90vh-130px)]">
+<!-- Aviso de Privacidade e Isolamento Local -->
+<div class="text-[11px] font-mono text-cyber-text bg-cyber-black/70 p-3 rounded-lg border border-cyber-border/70 leading-relaxed flex items-start gap-2">
+<span class="text-cyber-neon font-bold text-sm leading-none">&gt;</span>
+<div class="">
+<strong class="text-slate-200">Modo de Telemetria Zero-Storage Ativo:</strong> Coleta estritamente passiva local via Web APIs públicas. Nenhum dado de navegação é armazenado em cookies, localStorage ou transmitido via rede.
+        </div>
+</div>
+<!-- Grade no Terminal -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<!-- Telemetria 1: Canal de Rede -->
+<div class="p-3 rounded-lg bg-cyber-card/80 border border-cyber-border/80 flex flex-col gap-1">
+<div class="flex justify-between text-[11px] text-cyber-text">
+<span class="">CANAL_REDE</span>
+<span class="text-cyber-cyan font-bold" id="fp-connection-type">4G</span>
+</div>
+<div class="flex justify-between items-center text-slate-200 text-[11px]">
+<span class="">Protocolo &amp; Latência</span>
+<span class="text-cyber-neon" id="fp-protocol">HTTPS / TLS 1.3</span>
+</div>
+</div>
+<!-- Telemetria 2: Navegador -->
+<div class="p-3 rounded-lg bg-cyber-card/80 border border-cyber-border/80 flex flex-col gap-1">
+<div class="flex justify-between text-[11px] text-cyber-text">
+<span class="">NAVEGADOR_IDENTIFICADO</span>
+<span class="text-cyber-neon font-bold" id="fp-browser">Opera</span>
+</div>
+<div class="text-[10px] text-slate-400 truncate" id="fp-user-agent" title="User Agent">Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 OPR/136.0.0.0</div>
+</div>
+<!-- Telemetria 3: Sistema & Hardware -->
+<div class="p-3 rounded-lg bg-cyber-card/80 border border-cyber-border/80 flex flex-col gap-1">
+<div class="flex justify-between text-[11px] text-cyber-text">
+<span class="">SISTEMA_OPERACIONAL</span>
+<span class="text-cyber-cyan font-bold" id="fp-os">GNU/Linux</span>
+</div>
+<div class="flex justify-between text-[11px] text-slate-400">
+<span class="">Cores de CPU (Hardware):</span>
+<span class="text-slate-100" id="fp-cores">20 núcleos lógicos</span>
+</div>
+<div class="flex justify-between text-[11px] text-slate-400">
+<span class="">Memória Estimada:</span>
+<span class="text-slate-100" id="fp-memory">~32 GB RAM</span>
+</div>
+</div>
+<!-- Telemetria 4: Resolução & Display -->
+<div class="p-3 rounded-lg bg-cyber-card/80 border border-cyber-border/80 flex flex-col gap-1">
+<div class="flex justify-between text-[11px] text-cyber-text">
+<span class="">RESOLUÇÃO_DE_TELA</span>
+<span class="text-white" id="fp-resolution">1280 x 2263 px (Viewport)</span>
+</div>
+<div class="flex justify-between text-[11px] text-slate-400">
+<span class="">Proporção de Pixel (DPR):</span>
+<span class="text-slate-100" id="fp-dpr">1.00x</span>
+</div>
+<div class="flex justify-between text-[11px] text-slate-400">
+<span class="">Profundidade de Cores:</span>
+<span class="text-slate-100" id="fp-colordepth">24 bits</span>
+</div>
+</div>
+<!-- Telemetria 5: Fuso Horário & Idioma -->
+<div class="p-3 rounded-lg bg-cyber-card/80 border border-cyber-border/80 flex flex-col gap-1">
+<div class="flex justify-between text-[11px] text-cyber-text">
+<span class="">FUSO_HORÁRIO_&amp;_LOCALE</span>
+<span class="text-cyber-alert font-bold" id="fp-tz">America/Sao_Paulo</span>
+</div>
+<div class="flex justify-between text-[11px] text-slate-400">
+<span class="">Idiomas Aceitos:</span>
+<span class="text-slate-100" id="fp-language">pt-BR, en-US, en</span>
+</div>
+</div>
+<!-- Telemetria 6: Security Flags -->
+<div class="p-3 rounded-lg bg-cyber-card/80 border border-cyber-border/80 flex flex-col gap-1">
+<div class="text-[10px] text-cyber-text uppercase tracking-wider">SECURITY_FLAGS &amp; ENTROPY</div>
+<div class="grid grid-cols-2 gap-1.5 text-[10px] mt-0.5">
+<div class="flex items-center justify-between bg-cyber-black/60 px-2 py-1 rounded">
+<span class="">Cookies:</span>
+<span class="text-cyber-neon font-bold" id="fp-cookies">HABILITADO</span>
+</div>
+<div class="flex items-center justify-between bg-cyber-black/60 px-2 py-1 rounded">
+<span class="">Do Not Track:</span>
+<span class="text-slate-300" id="fp-dnt">ATIVO (1)</span>
+</div>
+<div class="flex items-center justify-between bg-cyber-black/60 px-2 py-1 rounded">
+<span class="">Touch:</span>
+<span class="text-slate-300" id="fp-touch">NÃO</span>
+</div>
+<div class="flex items-center justify-between bg-cyber-black/60 px-2 py-1 rounded">
+<span class="">Canvas:</span>
+<span class="text-cyber-cyan" id="fp-canvas-status">HASH: EEE13A46</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Telemetria 7: Fingerprint Hash Sintético -->
+<div class="p-3 rounded-lg bg-cyber-black border border-cyber-border flex flex-col gap-1">
+<span class="text-[10px] text-cyber-text uppercase">FINGERPRINT_HASH (SHA-256 SIMULADO CLIENT-SIDE):</span>
+<code class="text-xs text-cyber-neon break-all font-mono" id="fp-hash">SEC-AD554683-2A8DEF1B</code>
+</div>
+</div>
+<!-- Barra Inferior de Ações do Terminal -->
+<div class="p-3.5 bg-cyber-card/90 border-t border-cyber-border flex flex-wrap items-center justify-between gap-2">
+<button class="py-1.5 px-4 rounded bg-cyber-darker hover:bg-cyber-card text-xs font-mono text-cyber-neon border border-cyber-neon/40 hover:border-cyber-neon transition-all flex items-center justify-center gap-1.5 focus:outline-none" id="btn-refresh-fp">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">RE-ANALISAR</span>
+</button>
+<div class="flex items-center gap-2">
+<button class="py-1.5 px-4 rounded bg-cyber-darker hover:bg-cyber-card text-xs font-mono text-slate-300 border border-cyber-border hover:border-slate-400 transition-all focus:outline-none" id="btn-minimize-terminal">
+          MINIMIZAR
+        </button>
+<button class="py-1.5 px-4 rounded bg-red-500/10 hover:bg-red-500/20 text-xs font-mono text-red-400 border border-red-500/40 hover:border-red-500 transition-all flex items-center gap-1.5 focus:outline-none" id="btn-close-and-hide">
+<span class="">✕ FECHAR E REMOVER LATERAL</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= CLIENT-SIDE SECURE JAVASCRIPT ================= -->
+<script>
+    /**
+     * PROJETO JAMTIC - SCRIPT DE BROWSER FINGERPRINTING SEGURO (ZERO-TELEMETRY)
+     * 
+     * Diretrizes de Segurança (Secure by Design):
+     * 1. Sanitização rigorosa: Todas as saídas no DOM usam textContent (impossibilita ataques XSS/Injeção HTML).
+     * 2. Client-side isolated: Nenhum dado é transmitido via fetch/XMLHttpRequest ou armazenado em cookies/localStorage.
+     * 3. Princípio do Menor Privilégio: Apenas APIs passivas do navegador padrão são consultadas.
+     */
+
+    // Helper de escrita segura no DOM para mitigar qualquer risco de XSS em múltiplos seletores
+    function setSecureText(elementId, text) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.textContent = String(text ?? 'Indisponível');
+      }
+    }
+
+    // Hash rápido e determinístico de 32-bit (FNV-1a / Murmur-like) para criar o checksum sem expor dados
+    function generateFastHash(str) {
+      let hash = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
+      }
+      return ('0000000' + (hash >>> 0).toString(16)).substr(-8).toUpperCase();
+    }
+
+    function collectBrowserFingerprint() {
+      try {
+        // 1. User Agent & Plataforma
+        const ua = navigator.userAgent || 'Desconhecido';
+        setSecureText('fp-user-agent', ua);
+        setSecureText('sec-user-agent', ua);
+
+        // Identificação segura do Navegador
+        let browserName = "Desconhecido";
+        if (ua.indexOf("Firefox") > -1) browserName = "Mozilla Firefox";
+        else if (ua.indexOf("SamsungBrowser") > -1) browserName = "Samsung Internet";
+        else if (ua.indexOf("Opera") > -1 || ua.indexOf("OPR") > -1) browserName = "Opera";
+        else if (ua.indexOf("Trident") > -1) browserName = "Internet Explorer";
+        else if (ua.indexOf("Edge") > -1 || ua.indexOf("Edg") > -1) browserName = "Microsoft Edge";
+        else if (ua.indexOf("Chrome") > -1) browserName = "Google Chrome / Chromium";
+        else if (ua.indexOf("Safari") > -1) browserName = "Apple Safari";
+        setSecureText('fp-browser', browserName);
+        setSecureText('sec-browser', browserName);
+
+        // Identificação do SO
+        let osName = "Outro / Unix-like";
+        if (ua.indexOf("Win") !== -1) osName = "Windows NT";
+        else if (ua.indexOf("Mac") !== -1) osName = "macOS / Darwin";
+        else if (ua.indexOf("Linux") !== -1) osName = "GNU/Linux";
+        else if (ua.indexOf("Android") !== -1) osName = "Android OS";
+        else if (ua.indexOf("iPhone") !== -1 || ua.indexOf("iPad") !== -1) osName = "Apple iOS";
+        setSecureText('fp-os', osName);
+        setSecureText('sec-os', osName);
+
+        // 2. Hardware: CPU Cores e Memória (Device Memory API)
+        const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} núcleos lógicos` : 'Não divulgado';
+        setSecureText('fp-cores', cores);
+        setSecureText('sec-cores', cores);
+
+        const memory = navigator.deviceMemory ? `~${navigator.deviceMemory} GB RAM` : 'Restrito pelo Browser';
+        setSecureText('fp-memory', memory);
+        setSecureText('sec-memory', memory);
+
+        // 3. Display / Vídeo
+        const screenWidth = window.screen.width || window.innerWidth;
+        const screenHeight = window.screen.height || window.innerHeight;
+        setSecureText('fp-resolution', `${screenWidth} x ${screenHeight} px`);
+        setSecureText('sec-resolution', `${screenWidth} x ${screenHeight} px`);
+
+        const dpr = window.devicePixelRatio ? `${window.devicePixelRatio.toFixed(2)}x` : '1.0x';
+        setSecureText('fp-dpr', dpr);
+        setSecureText('sec-dpr', dpr);
+
+        const colorDepth = window.screen.colorDepth ? `${window.screen.colorDepth} bits` : '24 bits';
+        setSecureText('fp-colordepth', colorDepth);
+        setSecureText('sec-colordepth', `${colorDepth} bits`);
+
+        // 4. Timezone, Idiomas & Locale
+        let timezone = 'UTC';
+        try {
+          timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+        } catch(e) {
+          timezone = 'UTC';
+        }
+        setSecureText('fp-tz', timezone);
+        setSecureText('sec-tz', timezone);
+
+        const language = navigator.languages ? navigator.languages.slice(0, 3).join(', ') : (navigator.language || 'pt-BR');
+        setSecureText('fp-language', language);
+        setSecureText('sec-language', language);
+
+        // 5. Conexão de Rede (Network Information API)
+        let rttValue = '-- ms';
+        if ('connection' in navigator) {
+          const conn = navigator.connection;
+          const connType = conn.effectiveType ? conn.effectiveType.toUpperCase() : 'LAN/Wi-Fi';
+          const rtt = conn.rtt ? ` (${conn.rtt}ms RTT)` : '';
+          rttValue = conn.rtt ? `${conn.rtt} ms` : 'Rápido (<20ms)';
+          setSecureText('fp-connection-type', `${connType}${rtt}`);
+          setSecureText('sec-connection-type', `${connType}${rtt}`);
+        } else {
+          setSecureText('fp-connection-type', 'Conexão Banda Larga Estável');
+          setSecureText('sec-connection-type', 'Banda Larga Estável');
+          rttValue = 'Estimado <25 ms';
+        }
+        setSecureText('sec-rtt', rttValue);
+
+        // 6. Security Flags & Canvas Entropy
+        const cookiesEnabled = navigator.cookieEnabled ? 'HABILITADO' : 'BLOQUEADO';
+        setSecureText('fp-cookies', cookiesEnabled);
+        setSecureText('sec-cookies', cookiesEnabled);
+        
+        const dnt = navigator.doNotTrack == "1" || window.doNotTrack == "1" ? "ATIVO (1)" : "INATIVO (0)";
+        setSecureText('fp-dnt', dnt);
+        setSecureText('sec-dnt', dnt);
+
+        const touchSupport = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) ? "SIM" : "NÃO";
+        setSecureText('fp-touch', touchSupport);
+        setSecureText('sec-touch', touchSupport);
+
+        // Canvas fingerprinting seguro
+        let canvasHash = 'E04F';
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 160;
+          canvas.height = 40;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.textBaseline = 'top';
+            ctx.font = "14px 'JetBrains Mono', monospace";
+            ctx.fillStyle = "#00ff9d";
+            ctx.fillRect(10, 5, 60, 20);
+            ctx.fillStyle = "#00e5ff";
+            ctx.fillText("Jamtic//SEC", 15, 8);
+            const dataUrl = canvas.toDataURL();
+            canvasHash = generateFastHash(dataUrl);
+            setSecureText('fp-canvas-status', `HASH: ${canvasHash}`);
+            setSecureText('sec-canvas-status', `HASH: ${canvasHash}`);
+          }
+        } catch(err) {
+          setSecureText('fp-canvas-status', 'Protegido (Anti-FP)');
+          setSecureText('sec-canvas-status', 'Protegido (Anti-FP)');
+        }
+
+        // 7. Síntese do ID do Visitante (Simulação de Hash de Telemetria SOC)
+        const combinedEntropy = `${ua}::${screenWidth}x${screenHeight}::${timezone}::${cores}::${language}::${canvasHash}`;
+        const finalFingerprint = 'SEC-' + generateFastHash(combinedEntropy) + '-' + generateFastHash(combinedEntropy.split('').reverse().join(''));
+        setSecureText('fp-hash', finalFingerprint);
+        setSecureText('sec-hash', finalFingerprint);
+
+      } catch (err) {
+        console.error("[Jamtic Security Engine] Erro seguro:", err);
+      }
+    }
+
+    // Gerenciador do Modal e do Botão Flutuante Lateral
+    document.addEventListener('DOMContentLoaded', () => {
+      // Coleta imediata dos parâmetros para o modal e para a seção
+      collectBrowserFingerprint();
+
+      const lateralDock = document.getElementById('soc-lateral-dock');
+      const lateralBtn = document.getElementById('soc-lateral-btn');
+      const terminalOverlay = document.getElementById('soc-terminal-modal-overlay');
+      const navOpenBtn = document.getElementById('nav-open-soc-btn');
+      const mobileOpenBtn = document.getElementById('mobile-open-soc');
+      
+      const btnCloseHeader = document.getElementById('soc-btn-close');
+      const btnCloseDot = document.getElementById('soc-btn-close-dot');
+      const btnMinimize = document.getElementById('soc-btn-minimize');
+      const btnMinimizeTerminal = document.getElementById('btn-minimize-terminal');
+      const btnCloseAndHide = document.getElementById('btn-close-and-hide');
+      
+      const btnRefresh = document.getElementById('btn-refresh-fp');
+      const btnRefreshSection = document.getElementById('btn-refresh-section-fp');
+      const btnReactivateLateral = document.getElementById('btn-reactivate-lateral');
+      const socSection = document.getElementById('soc-terminal-section');
+
+      // Abre a janela do terminal modal
+      function openModal() {
+        if (terminalOverlay) {
+          terminalOverlay.classList.remove('hidden');
+        }
+      }
+
+      // Fecha apenas o modal sem remover o botão lateral
+      function closeModal() {
+        if (terminalOverlay) {
+          terminalOverlay.classList.add('hidden');
+        }
+      }
+
+      // Fecha o modal E REMOVE O BOTÃO FLUTUANTE LATERAL DA TELA, direcionando atenção para a seção no rodapé
+      function closeAndHideLateralButton() {
+        if (terminalOverlay) {
+          terminalOverlay.classList.add('hidden');
+        }
+        if (lateralDock) {
+          // Animação de saída e ocultação total
+          lateralDock.style.opacity = '0';
+          lateralDock.style.pointerEvents = 'none';
+          setTimeout(() => {
+            lateralDock.style.display = 'none';
+          }, 300);
+        }
+
+        // Dá destaque visual e faz scroll suave para a seção dedicada
+        if (socSection) {
+          socSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          socSection.classList.add('section-highlight');
+          setTimeout(() => {
+            socSection.classList.remove('section-highlight');
+          }, 6000);
+        }
+      }
+
+      // Eventos de Abertura
+      if (lateralBtn) lateralBtn.addEventListener('click', openModal);
+      if (navOpenBtn) navOpenBtn.addEventListener('click', openModal);
+      if (mobileOpenBtn) {
+        mobileOpenBtn.addEventListener('click', () => {
+          openModal();
+          const mobileMenu = document.getElementById('mobile-menu');
+          if (mobileMenu) mobileMenu.classList.add('hidden');
+        });
+      }
+
+      // Eventos de Fechamento Total e Ocultação do Botão Flutuante Lateral
+      if (btnCloseHeader) btnCloseHeader.addEventListener('click', closeAndHideLateralButton);
+      if (btnCloseDot) btnCloseDot.addEventListener('click', closeAndHideLateralButton);
+      if (btnCloseAndHide) btnCloseAndHide.addEventListener('click', closeAndHideLateralButton);
+
+      // Eventos de Apenas Minimizar (mantém botão lateral visível)
+      if (btnMinimize) btnMinimize.addEventListener('click', closeModal);
+      if (btnMinimizeTerminal) btnMinimizeTerminal.addEventListener('click', closeModal);
+
+      // Fechar com tecla ESC
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && terminalOverlay && !terminalOverlay.classList.contains('hidden')) {
+          closeAndHideLateralButton();
+        }
+      });
+
+      // Fechar clicando no backdrop do overlay
+      if (terminalOverlay) {
+        terminalOverlay.addEventListener('click', (e) => {
+          if (e.target === terminalOverlay) {
+            closeAndHideLateralButton();
+          }
+        });
+      }
+
+      // Reativar o botão lateral caso o usuário deseje
+      if (btnReactivateLateral && lateralDock) {
+        btnReactivateLateral.addEventListener('click', () => {
+          lateralDock.style.display = 'block';
+          lateralDock.style.pointerEvents = 'auto';
+          setTimeout(() => {
+            lateralDock.style.opacity = '1';
+          }, 50);
+          btnReactivateLateral.textContent = '✓ Badge Lateral Ativo';
+          setTimeout(() => {
+            btnReactivateLateral.innerHTML = `
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
+              </svg>
+              <span>Reativar Badge Lateral</span>
+            `;
+          }, 2500);
+        });
+      }
+
+      // Re-analisar telemetria
+      function triggerRefresh() {
+        setSecureText('fp-hash', 'atualizando_dados...');
+        setSecureText('sec-hash', 'atualizando_dados...');
+        setTimeout(collectBrowserFingerprint, 300);
+      }
+
+      if (btnRefresh) btnRefresh.addEventListener('click', triggerRefresh);
+      if (btnRefreshSection) btnRefreshSection.addEventListener('click', triggerRefresh);
+
+      // Toggle do Menu Mobile
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      // Atualiza resolução dinamicamente ao redimensionar viewport
+      window.addEventListener('resize', () => {
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+        setSecureText('fp-resolution', `${screenWidth} x ${screenHeight} px (Viewport)`);
+        setSecureText('sec-resolution', `${screenWidth} x ${screenHeight} px (Viewport)`);
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html><html class="dark scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Projeto Jamtic - Eventos, Treinamentos &amp; Workshops</title>
+<!-- Tailwind CSS CDN com plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Configuração do Tailwind -->
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyberDark: '#070a11',
+            cyberCard: '#0b111e',
+            cyberBorder: '#162238',
+            cyberBorderBright: '#1f355b',
+            neonGreen: '#00ff9d',
+            neonGreenMuted: '#05c77b',
+            neonBlue: '#00b4d8',
+            neonAmber: '#f59e0b',
+            terminalCyan: '#38bdf8'
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          boxShadow: {
+            'neon-glow': '0 0 15px rgba(0, 255, 157, 0.25)',
+            'neon-subtle': '0 0 8px rgba(0, 255, 157, 0.15)'
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Font: JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+<!-- Estilos customizados da grade terminal e CRT Scanlines -->
+<style data-purpose="cyber-background-and-effects">
+    body {
+      background-color: #070a12;
+      background-image: 
+        radial-gradient(rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+        radial-gradient(rgba(0, 255, 157, 0.03) 1px, #070a12 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Efeito de Scanline sutil estilo terminal de segurança */
+    .scanline-overlay {
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0, 0, 0, 0.25) 50%,
+        rgba(0, 0, 0, 0.25)
+      );
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+
+    /* Animação do LED de status */
+    @keyframes pulse-neon {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px #00ff9d); }
+      50% { opacity: 0.35; filter: drop-shadow(0 0 1px #00ff9d); }
+    }
+    .neon-pulse {
+      animation: pulse-neon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Cursor piscante de terminal */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+  </style>
+</head>
+<body class="text-slate-300 min-h-screen flex flex-col antialiased selection:bg-neonGreen selection:text-black">
+<!-- BEGIN: MainHeader -->
+<header class="border-b border-cyberBorder bg-[#080d18]/90 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+<!-- Logotipo & Nome do Lab -->
+<div class="flex items-center space-x-3">
+<a class="flex items-center space-x-3 group" href="index.html">
+<span class="w-8 h-8 rounded bg-cyberBorder flex items-center justify-center text-neonGreen font-bold text-sm border border-cyberBorderBright group-hover:border-neonGreen/60 transition-colors">
+            &gt;_
+          </span>
+<div class="flex flex-col">
+<span class="text-white text-xs sm:text-sm font-bold tracking-wider group-hover:text-neonGreen transition-colors">
+              PROJETO_JAMTIC_
+            </span>
+<span class="text-[10px] text-slate-500 font-mono tracking-tight">
+              SECOPS &amp; INFRA LAB
+            </span>
+</div>
+</a>
+</div>
+<!-- Links de Navegação Principal -->
+<nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-xs font-mono">
+<a class="px-3 py-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800/50 transition-colors" href="index.html">
+          01.//Home
+        </a>
+<a class="px-3 py-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800/50 transition-colors" href="projetos.html">
+          02.//Projetos_&amp;_Leituras
+        </a>
+<!-- Item Ativo: 03. //Eventos_&_Cursos -->
+<a class="px-3 py-1.5 rounded bg-emerald-950/40 text-neonGreen border border-emerald-500/40 font-semibold shadow-neon-subtle transition-all" href="eventos.html">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-neonGreen mr-1.5 animate-pulse"></span>
+          03.//Eventos_&amp;_Cursos
+        </a>
+<a class="px-3 py-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800/50 transition-colors" href="console.html">
+          04.//SOC_Console
+        </a>
+</nav>
+<!-- Status e Botão SOC Telemetria -->
+<div class="flex items-center space-x-3">
+<a class="hidden sm:flex items-center space-x-2 px-3 py-1 rounded bg-[#0b1728] border border-cyan-800/60 text-terminalCyan text-xs hover:border-terminalCyan transition-colors" href="console.html">
+<span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+<span class="">SOC Telemetria</span>
+</a>
+<!-- Indicador de Status com LED -->
+<div class="flex items-center space-x-2 px-2.5 py-1 rounded bg-[#091512] border border-emerald-900/60 text-xs font-mono text-emerald-400">
+<span class="w-2 h-2 rounded-full bg-neonGreen neon-pulse"></span>
+<span class="tracking-wide text-[11px] font-semibold uppercase">STATUS: SEGURO</span>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+<!-- BEGIN: AcademyHeaderSection -->
+<section class="mb-10 rounded-lg border border-cyberBorder bg-cyberCard/70 p-6 sm:p-8 backdrop-blur-sm relative overflow-hidden" data-purpose="page-hero">
+<!-- Metadados de Topo e Verificação -->
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyberBorder pb-4 mb-6 text-xs text-slate-400">
+<div class="flex items-center space-x-2 font-mono">
+<span class="text-neonGreen">&gt;_ DIRECTORY_INDEX ::</span>
+<span class="text-slate-200">ACADEMY_REGISTRY :: TREINAMENTOS_E_WORKSHOPS</span>
+</div>
+<div class="flex items-center space-x-4 text-[11px] font-mono text-slate-400">
+<span class="text-slate-500">SCHEDULE_EPOCH: 2025-Q2/Q3</span>
+<span class="text-emerald-400 flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-neonGreen mr-1.5"></span>
+            STATUS: SLOTS_ABERTOS
+          </span>
+</div>
+</div>
+<!-- Título e Descrição Principal -->
+<div class="max-w-4xl">
+<h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight">
+          Calendário de Eventos, Treinamentos &amp; Workshops Técnicos<span class="text-neonGreen cursor-blink">_</span>
+</h1>
+<p class="mt-4 text-sm sm:text-base text-slate-400 font-normal leading-relaxed">
+          Capacitações práticas focadas em infraestrutura resiliente, hardening de sistemas, mitigação ativa de ameaças e resposta a incidentes. Laboratórios hands-on com topologias corporativas reais.
+        </p>
+</div>
+<!-- Informações de Checksum e Badges Laterais (Estilo SCREEN_3) -->
+<div class="mt-6 pt-6 border-t border-cyberBorder/60 flex flex-wrap items-center justify-between gap-4">
+<!-- BEGIN: FilterButtons -->
+<!-- Botões de Filtragem estilo terminal interativo -->
+<div class="flex flex-wrap gap-2 text-xs" data-purpose="event-filters">
+<button class="px-3 py-1.5 rounded bg-emerald-950/60 border border-neonGreen text-neonGreen font-semibold shadow-neon-subtle transition-all hover:bg-emerald-900/60">
+            [ TODOS (4) ]
+          </button>
+<button class="px-3 py-1.5 rounded bg-[#0b1322] border border-cyberBorderBright text-slate-400 hover:text-white hover:border-slate-500 transition-colors">
+            [ WORKSHOPS (2) ]
+          </button>
+<button class="px-3 py-1.5 rounded bg-[#0b1322] border border-cyberBorderBright text-slate-400 hover:text-white hover:border-slate-500 transition-colors">
+            [ WEBINARS (1) ]
+          </button>
+<button class="px-3 py-1.5 rounded bg-[#0b1322] border border-cyberBorderBright text-slate-400 hover:text-white hover:border-slate-500 transition-colors">
+            [ FORMAÇÕES SOC (1) ]
+          </button>
+</div>
+<!-- END: FilterButtons -->
+<!-- Checksum da agenda -->
+<div class="flex items-center space-x-3 text-xs font-mono bg-cyberDark/90 px-3 py-1.5 rounded border border-cyberBorder">
+<span class="text-slate-500">CERT_HASH:</span>
+<span class="text-cyan-400 font-bold tracking-wider">SHA256: 7F4A...B902</span>
+<span class="text-slate-600">|</span>
+<span class="text-emerald-400">4 REGISTROS</span>
+</div>
+</div>
+</section>
+<!-- END: AcademyHeaderSection -->
+<!-- BEGIN: EventsGridSection -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6" data-purpose="events-card-grid">
+<!-- CARD 1: Workshop Hardening Linux -->
+<article class="rounded-lg border border-cyberBorder hover:border-emerald-500/50 bg-cyberCard/80 backdrop-blur-sm p-6 flex flex-col justify-between transition-all duration-200 group">
+<div>
+<!-- Header do Card -->
+<div class="flex items-center justify-between text-xs mb-3 font-mono">
+<div class="flex items-center space-x-2">
+<span class="px-2 py-0.5 rounded bg-emerald-950/80 text-neonGreen text-[11px] font-bold border border-emerald-500/30">
+                CONFIRMADO
+              </span>
+<span class="text-slate-400">WORKSHOP PRÁTICO</span>
+</div>
+<span class="text-slate-500 text-[11px]">SLOTS: 14/25</span>
+</div>
+<!-- Data e Modo -->
+<div class="text-xs text-terminalCyan font-mono mb-2 flex items-center space-x-2">
+<span class="">📅 18 MAIO, 2025</span>
+<span class="">•</span>
+<span class="">19:30 BRT</span>
+<span class="">•</span>
+<span class="text-slate-300">VIRTUAL LAB / LIVE</span>
+</div>
+<!-- Título -->
+<h2 class="text-lg font-bold text-white group-hover:text-neonGreen transition-colors mb-3">
+            Workshop: Hardening de Servidores Linux &amp; Auditoria Lynis
+          </h2>
+<!-- Descrição Técnica -->
+<p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+            Hands-on focado em ambiente de produção: implementação de SELinux em enforcing, auditoria automatizada com Lynis score &gt; 80, configuração de SSH via chaves de hardware FIDO2 e restrição de superfícies de ataque em kernels corporativos.
+          </p>
+<!-- Tags Técnicas -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#Linux</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#SELinux</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#Lynis</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#FIDO2</span>
+</div>
+</div>
+<!-- Ações do Card -->
+<div class="pt-4 border-t border-cyberBorder/70 flex items-center justify-between">
+<a class="text-xs font-mono text-slate-400 hover:text-white transition-colors" href="#">
+            [ Ementa Detalhada ]
+          </a>
+<a class="inline-flex items-center space-x-2 px-4 py-1.5 rounded bg-emerald-950/80 border border-neonGreen text-neonGreen text-xs font-mono font-semibold hover:bg-neonGreen hover:text-black transition-all shadow-neon-subtle" href="#inscricao">
+<span class="">Inscrever-se</span>
+<span class="">→</span>
+</a>
+</div>
+</article>
+<!-- CARD 2: Webinar Resposta a Ransomware -->
+<article class="rounded-lg border border-cyberBorder hover:border-amber-500/50 bg-cyberCard/80 backdrop-blur-sm p-6 flex flex-col justify-between transition-all duration-200 group">
+<div>
+<!-- Header do Card -->
+<div class="flex items-center justify-between text-xs mb-3 font-mono">
+<div class="flex items-center space-x-2">
+<span class="px-2 py-0.5 rounded bg-amber-950/80 text-neonAmber text-[11px] font-bold border border-amber-500/30">
+                ABERTO
+              </span>
+<span class="text-slate-400">WEBINAR TÉCNICO</span>
+</div>
+<span class="text-slate-500 text-[11px]">ACESSO LIVRE</span>
+</div>
+<!-- Data e Modo -->
+<div class="text-xs text-terminalCyan font-mono mb-2 flex items-center space-x-2">
+<span class="">📅 04 JUNHO, 2025</span>
+<span class="">•</span>
+<span class="">20:00 BRT</span>
+<span class="">•</span>
+<span class="text-slate-300">TRANSMISSÃO PRIVADA</span>
+</div>
+<!-- Título -->
+<h2 class="text-lg font-bold text-white group-hover:text-neonAmber transition-colors mb-3">
+            Webinar: Resposta a Incidentes de Ransomware em Redes Corporativas
+          </h2>
+<!-- Descrição Técnica -->
+<p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+            Demonstração forense prática do ciclo de vida de um incidente: técnicas de isolamento imediato de hosts infectados, identificação e encerramento de conexões C2 (Command &amp; Control), mitigação de persistência e restauração segura de backups imutáveis.
+          </p>
+<!-- Tags Técnicas -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#IncidentResponse</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#Ransomware</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#Forensics</span>
+</div>
+</div>
+<!-- Ações do Card -->
+<div class="pt-4 border-t border-cyberBorder/70 flex items-center justify-between">
+<span class="text-xs font-mono text-slate-500">
+            Requisitos: TCP/IP &amp; Linux Básico
+          </span>
+<a class="inline-flex items-center space-x-2 px-4 py-1.5 rounded bg-[#101b2b] border border-cyan-600/70 text-terminalCyan text-xs font-mono font-semibold hover:bg-terminalCyan hover:text-black transition-all" href="#acessar">
+<span class="">Acessar Link</span>
+<span class="">→</span>
+</a>
+</div>
+</article>
+<!-- CARD 3: Curso Prático SOC Analyst Tier 1 -->
+<article class="rounded-lg border border-cyberBorder hover:border-terminalCyan/60 bg-cyberCard/80 backdrop-blur-sm p-6 flex flex-col justify-between transition-all duration-200 group">
+<div>
+<!-- Header do Card -->
+<div class="flex items-center justify-between text-xs mb-3 font-mono">
+<div class="flex items-center space-x-2">
+<span class="px-2 py-0.5 rounded bg-cyan-950/80 text-cyan-400 text-[11px] font-bold border border-cyan-500/30">
+                TREINAMENTO IMERSIVO
+              </span>
+<span class="text-slate-400">FORMAÇÃO PROFISSIONAL</span>
+</div>
+<span class="text-slate-500 text-[11px]">VAGAS LIMITADAS</span>
+</div>
+<!-- Data e Modo -->
+<div class="text-xs text-terminalCyan font-mono mb-2 flex items-center space-x-2">
+<span class="">📅 12 JULHO, 2025</span>
+<span class="">•</span>
+<span class="">40 HORAS</span>
+<span class="">•</span>
+<span class="text-slate-300">SOC ANALYST TIER 1</span>
+</div>
+<!-- Título -->
+<h2 class="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors mb-3">
+            Curso Prático: SOC Analyst Tier 1 &amp; Análise de Logs
+          </h2>
+<!-- Descrição Técnica -->
+<p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+            Formação prática completa abordando a taxonomia do framework MITRE ATT&amp;CK, criação de regras Sigma para SIEM (Elastic/Wazuh), análise forense de tráfego malicioso em arquivos PCAP no Wireshark e triage acelerada de alertas com plataformas EDR em cenários reais de ameaça.
+          </p>
+<!-- Tags Técnicas -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#SOC</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#MITRE_ATT&amp;CK</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#SigmaRules</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#Wireshark</span>
+</div>
+</div>
+<!-- Ações do Card -->
+<div class="pt-4 border-t border-cyberBorder/70 flex items-center justify-between">
+<span class="text-xs font-mono text-emerald-400">
+            Ambiente SIEM Dedicado Incluso
+          </span>
+<a class="inline-flex items-center space-x-2 px-4 py-1.5 rounded bg-[#101b2b] border border-cyan-600/70 text-terminalCyan text-xs font-mono font-semibold hover:bg-terminalCyan hover:text-black transition-all" href="#ementa">
+<span class="">Ementa Completa</span>
+<span class="">→</span>
+</a>
+</div>
+</article>
+<!-- CARD 4: Workshop Zero Trust com WireGuard e MFA -->
+<article class="rounded-lg border border-cyberBorder hover:border-emerald-500/50 bg-cyberCard/80 backdrop-blur-sm p-6 flex flex-col justify-between transition-all duration-200 group">
+<div>
+<!-- Header do Card -->
+<div class="flex items-center justify-between text-xs mb-3 font-mono">
+<div class="flex items-center space-x-2">
+<span class="px-2 py-0.5 rounded bg-emerald-950/80 text-neonGreen text-[11px] font-bold border border-emerald-500/30">
+                CONFIRMADO
+              </span>
+<span class="text-slate-400">LABORATÓRIO AO VIVO</span>
+</div>
+<span class="text-slate-500 text-[11px]">SLOTS: 20/25</span>
+</div>
+<!-- Data e Modo -->
+<div class="text-xs text-terminalCyan font-mono mb-2 flex items-center space-x-2">
+<span class="">📅 25 AGOSTO, 2025</span>
+<span class="">•</span>
+<span class="">19:00 BRT</span>
+<span class="">•</span>
+<span class="text-slate-300">LIVE LAB &amp; BLUEPRINTS</span>
+</div>
+<!-- Título -->
+<h2 class="text-lg font-bold text-white group-hover:text-neonGreen transition-colors mb-3">
+            Workshop: Arquitetura Zero Trust com WireGuard e MFA
+          </h2>
+<!-- Descrição Técnica -->
+<p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+            Construção de gateways seguros com túneis WireGuard isolados por namespaces Linux, exigindo autenticação MFA TOTP antes de chavear regras dinâmicas de firewall via nftables com telemetria contínua de conexão.
+          </p>
+<!-- Tags Técnicas -->
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#ZeroTrust</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#WireGuard</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#MFA</span>
+<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#091522] border border-cyan-900/50 text-cyan-300">#nftables</span>
+</div>
+</div>
+<!-- Ações do Card -->
+<div class="pt-4 border-t border-cyberBorder/70 flex items-center justify-between">
+<a class="text-xs font-mono text-slate-400 hover:text-white transition-colors" href="#">
+            [ Ver Topologia Lab ]
+          </a>
+<a class="inline-flex items-center space-x-2 px-4 py-1.5 rounded bg-emerald-950/80 border border-neonGreen text-neonGreen text-xs font-mono font-semibold hover:bg-neonGreen hover:text-black transition-all shadow-neon-subtle" href="#inscricao">
+<span class="">Inscrever-se</span>
+<span class="">→</span>
+</a>
+</div>
+</article>
+</section>
+<!-- END: EventsGridSection -->
+<!-- BEGIN: TerminalRadarSection -->
+<!-- Seção de Radar de Novos Treinamentos & Assinatura PGP -->
+
+<!-- END: TerminalRadarSection -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: MainFooter -->
+<footer class="mt-auto border-t border-cyberBorder bg-[#050811] text-xs font-mono py-6">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-500">
+<!-- Copyright e Arquitetura -->
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-neonGreen"></span>
+<span class="text-slate-400">Projeto Jamtic © 2025. Arquitetura Segura &amp; Infraestrutura Crítica.</span>
+</div>
+<!-- Parâmetros de Segurança da Sessão -->
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
+<span class="">Ambiente: <strong class="text-slate-300 font-normal">Produção</strong></span>
+<span class="">•</span>
+<span class="">Proteção: <strong class="text-slate-300 font-normal">CSP / X-XSS / Zero-Trust</strong></span>
+<span class="">•</span>
+<a class="text-neonGreen hover:underline ml-1" href="#top">
+          Voltar ao topo ↑
+        </a>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+
+
+</body></html>

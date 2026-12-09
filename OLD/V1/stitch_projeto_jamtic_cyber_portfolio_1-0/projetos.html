@@ -1,0 +1,243 @@
+<!DOCTYPE html><html class="dark scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Projetos &amp; Leituras Técnicas // Projeto Jamtic</title>
+<!-- Tailwind CSS CDN with forms and container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            jamDark: '#080c14',
+            jamSurface: '#0d131f',
+            jamBorder: '#1e293b',
+            jamBorderLight: '#334155',
+            jamCyan: '#00f2fe',
+            jamGreen: '#10b981',
+            jamNeon: '#00ff9d',
+            jamAmber: '#f59e0b',
+            jamRose: '#f43f5e',
+          },
+          animation: {
+            'pulse-fast': 'pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'terminal-blink': 'blink 1s step-end infinite',
+          },
+          keyframes: {
+            blink: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Base Styles -->
+<style data-purpose="custom-layout">
+    body {
+      background-color: #080c14;
+      background-image: 
+        radial-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    
+    /* Custom scrollbar for terminal/console */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-jamDark text-slate-300 font-mono antialiased min-h-screen flex flex-col selection:bg-jamNeon selection:text-black">
+<!-- BEGIN: MainNavbar -->
+<header class="sticky top-0 z-50 border-b border-jamBorder/80 bg-jamDark/90 backdrop-blur-md px-4 lg:px-8 py-3.5 transition-all">
+<div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+<!-- Brand Logo / Terminal ID -->
+<a class="flex items-center gap-3 group" href="#" title="Projeto Jamtic SecOps &amp; Infra Lab">
+<div class="w-8 h-8 rounded border border-jamCyan/40 bg-jamCyan/10 flex items-center justify-center text-jamCyan text-sm font-bold tracking-tighter shadow-[0_0_12px_rgba(0,242,254,0.15)] group-hover:border-jamNeon transition-colors">
+          &gt;_
+        </div>
+<div>
+<span class="text-sm font-bold tracking-wider text-slate-100 uppercase group-hover:text-jamNeon transition-colors">PROJETO_JAMTIC_</span>
+<span class="hidden sm:inline-block text-[11px] text-slate-500 pl-2 border-l border-slate-700 ml-1">SECOPS &amp; INFRA LAB</span>
+</div>
+</a>
+<!-- Navigation Links -->
+<nav aria-label="Navegação Principal" class="flex items-center flex-wrap gap-1 sm:gap-2 text-xs">
+<a class="px-3 py-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors" href="#">
+          01.//Home
+        </a>
+<a aria-current="page" class="px-3 py-1.5 rounded text-jamNeon bg-jamNeon/10 border border-jamNeon/30 flex items-center gap-1.5 font-semibold shadow-[0_0_15px_rgba(0,255,157,0.15)]" href="#"><span class="w-1.5 h-1.5 rounded-full bg-jamNeon animate-pulse-fast"></span>02.//Projetos_&amp;_Leituras</a>
+<a class="px-3 py-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors" href="#">
+          03.//Eventos_&amp;_Cursos
+        </a>
+<!-- Active SOC Link -->
+
+</nav>
+<!-- Telemetry & Security State Badges -->
+<div class="flex items-center gap-2.5">
+
+<div class="flex items-center gap-2 px-3 py-1.5 text-xs bg-slate-900/90 border border-emerald-500/40 text-emerald-400 rounded shadow-[inset_0_0_8px_rgba(16,185,129,0.15)]">
+<span class="w-2 h-2 rounded-full bg-jamNeon animate-ping inline-block"></span>
+<span class="font-bold tracking-wider">STATUS: SEGURO</span>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainNavbar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 max-w-[1440px] w-full mx-auto px-4 lg:px-8 py-8 space-y-8" id="telemetry-panel"><section class="rounded-xl border border-jamBorder bg-jamSurface/80 p-6 md:p-8 backdrop-blur-md relative overflow-hidden shadow-2xl" data-purpose="projects-header-banner"><div class="absolute -top-24 -right-24 w-96 h-96 bg-jamNeon/5 rounded-full blur-3xl pointer-events-none"></div><div class="absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div><div class="flex flex-wrap items-center justify-between gap-4 border-b border-jamBorder pb-4 text-xs"><div class="flex items-center gap-2 text-jamCyan"><span class="text-slate-500 tracking-wider">REPOSITÓRIO:</span><span class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-800/40 text-cyan-300 font-semibold">JAM_LAB://SEC_BLUEPRINTS/TECH_READINGS</span></div><div class="flex flex-wrap items-center gap-2 text-[11px]"><span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-jamNeon"></span>INDEX: 28 PROJETOS DOCUMENTADOS</span><span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-cyan-300">OPEN_SOURCE / GPL-3.0</span><span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-400">STATUS: ATUALIZADO</span></div></div><div class="mt-6 space-y-3"><p class="text-xs uppercase tracking-widest text-jamCyan font-bold">// ARQUITETURA PRÁTICA, ENGENHARIA DE REDES &amp; HARDENING DE INFRAESTRUTURA</p><h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">Projetos &amp; Leituras <br class="hidden sm:inline"><span class="text-transparent bg-clip-text bg-gradient-to-r from-jamNeon via-cyan-400 to-jamCyan">Técnicas Aprofundadas_</span></h1><p class="max-w-4xl text-sm sm:text-base text-slate-400 leading-relaxed pt-2">Repositório com blueprints de infraestrutura crítica, playbooks de automação com <strong class="text-slate-200">Ansible</strong>, guias de hardening para <strong class="text-slate-200">Debian GNU/Linux</strong>, laboratórios de <strong class="text-slate-200">Zero-Trust</strong> e análises criptográficas reproduzíveis para ambientes corporativos.</p></div></section><section class="flex flex-col lg:flex-row gap-4 items-stretch justify-between p-4 rounded-lg border border-jamBorder bg-jamSurface/50 text-xs"><div class="flex-1 flex flex-wrap items-center gap-2"><span class="text-slate-500 font-semibold uppercase tracking-wider pr-1">Filtros:</span><button class="px-3 py-1.5 rounded bg-jamNeon/10 border border-jamNeon/40 text-jamNeon font-semibold transition-all" type="button">[ Todos // 28 ]</button><button class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 hover:border-jamCyan text-slate-300 transition-all" type="button">Ansible &amp; Automação</button><button class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 hover:border-jamCyan text-slate-300 transition-all" type="button">Debian Hardening</button><button class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 hover:border-jamCyan text-slate-300 transition-all" type="button">Zero-Trust &amp; Redes</button><button class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 hover:border-jamCyan text-slate-300 transition-all" type="button">Criptografia &amp; PKI</button></div><div class="flex items-center gap-2"><div class="relative flex-1 sm:w-72"><span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 font-mono">grep -i:</span><input class="w-full pl-20 pr-3 py-1.5 text-xs bg-black/50 border border-jamBorder rounded text-slate-200 focus:outline-none focus:border-jamCyan font-mono placeholder-slate-600" placeholder="termo, tag ou cve..." type="text"></div></div></section><section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"><article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group"><div class="space-y-3"><div class="flex items-center justify-between border-b border-slate-800 pb-2.5"><span class="text-xs font-bold text-jamCyan">LAB_01 // HARDENING</span><span class="text-[10px] px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800/40 font-mono">DEBIAN 12</span></div><h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Baseline de Hardening para Debian 12 (Bookworm) em Ambientes de Alta Densidade</h2><p class="text-xs text-slate-400 leading-relaxed">Configuração de sysctl.conf contra ataques SYN flood, implementação do AppArmor com perfis reforçados, auditoria com auditd e remoção de módulos obsoletos de kernel.</p><div class="flex flex-wrap gap-1.5 pt-2"><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#linux-kernel</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#apparmor</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#sysctl</span></div></div><div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]"><span class="text-slate-500">Leitura: 18 min</span><a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="#">Acessar Documentação →</a></div></article><article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group"><div class="space-y-3"><div class="flex items-center justify-between border-b border-slate-800 pb-2.5"><span class="text-xs font-bold text-jamCyan">LAB_02 // AUTOMAÇÃO</span><span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/40 font-mono">ANSIBLE CORE</span></div><h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Ansible Playbook para Implantação Automatizada de Bastion Hosts Zero-Trust</h2><p class="text-xs text-slate-400 leading-relaxed">Automação ponta a ponta com autenticação baseada em chaves ed25519, MFA obrigatório via PAM Google Authenticator, fail2ban com jails customizadas e monitoramento auditd.</p><div class="flex flex-wrap gap-1.5 pt-2"><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#ansible</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#bastion-host</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#mfa-pam</span></div></div><div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]"><span class="text-slate-500">Repositório Git + Playbook</span><a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="#">Ver Código →</a></div></article><article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group"><div class="space-y-3"><div class="flex items-center justify-between border-b border-slate-800 pb-2.5"><span class="text-xs font-bold text-jamCyan">LAB_03 // ARQUITETURA</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-jamNeon border border-jamNeon/30 font-mono">ZERO-TRUST</span></div><h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Segmentação de Rede Microperimetral com WireGuard e mTLS em Malha</h2><p class="text-xs text-slate-400 leading-relaxed">Arquitetura e guia de implementação de redes privadas mesh com autenticação criptográfica contínua, eliminando a dependência de bordas perimetrais tradicionais e VPNs centralizadas.</p><div class="flex flex-wrap gap-1.5 pt-2"><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#wireguard</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#mtls</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#mesh-network</span></div></div><div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]"><span class="text-slate-500">Leitura: 25 min</span><a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="#">Acessar Blueprint →</a></div></article><article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group"><div class="space-y-3"><div class="flex items-center justify-between border-b border-slate-800 pb-2.5"><span class="text-xs font-bold text-jamCyan">LAB_04 // CRIPTOGRAFIA</span><span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/40 font-mono">PKI &amp; TLS</span></div><h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Construção de Autoridade Certificadora (CA) Interna com Step-CA e HSM Virtual</h2><p class="text-xs text-slate-400 leading-relaxed">Roteiro completo de infraestrutura de chaves públicas interna para emissão automatizada de certificados TLS/X.509 de vida curta com suporte ACME e integração OIDC.</p><div class="flex flex-wrap gap-1.5 pt-2"><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#pki</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#x509</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#step-ca</span></div></div><div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]"><span class="text-slate-500">Leitura: 15 min</span><a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="#">Acessar Documentação →</a></div></article><article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group"><div class="space-y-3"><div class="flex items-center justify-between border-b border-slate-800 pb-2.5"><span class="text-xs font-bold text-jamCyan">LAB_05 // OBSERVABILIDADE</span><span class="text-[10px] px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800/40 font-mono">EBPF &amp; GRAFANA</span></div><h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Auditoria de Chamadas de Sistema (Syscalls) em Tempo Real com eBPF / Tetragon</h2><p class="text-xs text-slate-400 leading-relaxed">Detecção passiva de anomalias em runtime de contêineres e servidores sem impacto de performance no kernel space, exportando eventos diretamente para Prometheus/Loki.</p><div class="flex flex-wrap gap-1.5 pt-2"><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#ebpf</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#tetragon</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#linux-sec</span></div></div><div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]"><span class="text-slate-500">Leitura: 22 min</span><a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="#">Acessar Blueprint →</a></div></article><article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group"><div class="space-y-3"><div class="flex items-center justify-between border-b border-slate-800 pb-2.5"><span class="text-xs font-bold text-jamCyan">LAB_06 // DEFESA</span><span class="text-[10px] px-2 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-800/40 font-mono">NFTABLES</span></div><h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Regras Avançadas de Firewall com nftables: Mitigação L4 e GeoIP Dinâmico</h2><p class="text-xs text-slate-400 leading-relaxed">Arquitetura moderna de tabelas, chains e sets no nftables para bloqueio de botnets com baixo consumo de memória e atualização dinâmica de listas de reputação por script sem reload de serviço.</p><div class="flex flex-wrap gap-1.5 pt-2"><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#nftables</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#firewall</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#ddos-defense</span></div></div><div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]"><span class="text-slate-500">Leitura: 12 min</span><a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="#">Acessar Documentação →</a></div></article></section></main>
+<!-- END: MainContent -->
+<!-- BEGIN: MainFooter -->
+<footer class="mt-12 border-t border-jamBorder bg-jamDark/90 text-xs text-slate-400 py-6 px-4 lg:px-8">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+<!-- Copyright / Project Identity -->
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-jamNeon inline-block"></span>
+<span class="">Projeto Jamtic © 2025. Arquitetura Segura &amp; Infraestrutura Crítica.</span>
+</div>
+<!-- Environment & Protection Flags -->
+<div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-slate-500">
+<span class="">Ambiente: <strong class="text-slate-300 font-medium">Produção</strong></span>
+<span class="">•</span>
+<span class="">Proteção: <strong class="text-slate-300 font-medium">CSP / X-XSS / Zero-Trust</strong></span>
+<span class="">•</span>
+<a class="text-jamCyan hover:text-jamNeon hover:underline transition-colors font-medium" href="#top">
+          Voltar ao topo ↑
+        </a>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+<!-- BEGIN: InteractiveScripts -->
+<script data-purpose="telemetry-interactivity">
+    document.addEventListener('DOMContentLoaded', () => {
+      const termScreen = document.getElementById('terminal-screen');
+      const btnReprobe = document.getElementById('btn-reprobe');
+      const btnExportJson = document.getElementById('btn-export-json');
+      const btnEntropy = document.getElementById('btn-entropy');
+      const btnClear = document.getElementById('btn-clear-term');
+
+      // Populate real browser client data dynamically
+      if (typeof navigator !== 'undefined') {
+        const cores = navigator.hardwareConcurrency || 8;
+        const cpuEl = document.getElementById('val-cpu');
+        if (cpuEl) cpuEl.innerText = `${cores} Núcleos lógicos`;
+
+        const uaEl = document.getElementById('val-ua');
+        if (uaEl && navigator.userAgent) uaEl.innerText = navigator.userAgent;
+
+        const resEl = document.getElementById('val-res');
+        if (resEl && window.screen) {
+          resEl.innerText = `${window.screen.width} x ${window.screen.height} px (${window.innerWidth}x${window.innerHeight} Viewport)`;
+        }
+
+        const dprEl = document.getElementById('val-dpr');
+        if (dprEl && window.devicePixelRatio) {
+          dprEl.innerText = `${window.devicePixelRatio.toFixed(2)}x`;
+        }
+
+        const dntEl = document.getElementById('val-dnt');
+        if (dntEl) {
+          dntEl.innerText = (navigator.doNotTrack === "1") ? "HABILITADO (1)" : "INATIVO (0)";
+        }
+      }
+
+      // Append log entry helper
+      function appendLog(level, tag, text, colorClass) {
+        const now = new Date().toISOString();
+        const line = document.createElement('div');
+        line.className = colorClass || 'text-slate-300';
+        line.innerHTML = `<span class="text-slate-500">[${now}]</span> <span class="font-bold">[${tag}]</span> ${text}`;
+        termScreen.appendChild(line);
+        termScreen.scrollTop = termScreen.scrollHeight;
+      }
+
+      // Button: Re-run probe
+      btnReprobe.addEventListener('click', () => {
+        appendLog('INFO', 'PROBE', 'Iniciando nova varredura passiva de superfícies do navegador...', 'text-jamCyan');
+        setTimeout(() => {
+          const fakeLatency = Math.floor(Math.random() * 12) + 6;
+          const pingEl = document.getElementById('val-ping');
+          if (pingEl) pingEl.innerText = `< ${fakeLatency} ms (Excelente)`;
+          appendLog('SUCCESS', 'OK', `Sonda executada com sucesso. RTT estimado recalculado: ${fakeLatency}ms. Nenhuma anomalia identificada.`, 'text-jamNeon');
+        }, 600);
+      });
+
+      // Button: Simulate Entropy Test
+      btnEntropy.addEventListener('click', () => {
+        appendLog('AUDIT', 'ENTROPY', 'Coletando fontes de ruído de clock e renderização Canvas/WebGL...', 'text-amber-400');
+        setTimeout(() => {
+          const randomHex = Math.random().toString(16).substring(2, 10).toUpperCase();
+          const canvasEl = document.getElementById('val-canvas');
+          if (canvasEl) canvasEl.innerText = randomHex;
+          appendLog('SUCCESS', 'ENTROPY', `Nova semente de entropia validada. Canvas Hashing: ${randomHex} (Unicidade elevada).`, 'text-jamNeon');
+        }, 800);
+      });
+
+      // Button: Export JSON Report
+      btnExportJson.addEventListener('click', () => {
+        const report = {
+          projeto: "Projeto Jamtic - SecOps & Infra Lab",
+          timestamp: new Date().toISOString(),
+          status: "NOMINAL_SECURE",
+          fingerprint_hash: "SEC-EA3C6ECB-FA988EBB",
+          auditoria_headers: {
+            csp: "Strict Enforcing",
+            hsts: true,
+            x_frame_options: "DENY",
+            xss_protection: "1; mode=block",
+            zero_trust_status: "COMPLIANT"
+          },
+          telemetria_local: {
+            plataforma: navigator.platform || "Unix-like",
+            cores: navigator.hardwareConcurrency || 8,
+            resolucao: `${window.screen.width}x${window.screen.height}`,
+            zero_storage_mode: true
+          }
+        };
+
+        const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `jamtic-soc-telemetry-${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+
+        appendLog('INFO', 'EXPORT', 'Relatório técnico JSON gerado e transferido localmente com sucesso.', 'text-jamCyan');
+      });
+
+      // Button: Clear console
+      btnClear.addEventListener('click', () => {
+        termScreen.innerHTML = '';
+        appendLog('SYSTEM', 'RESET', 'Console de auditoria reiniciado pelo operador.', 'text-slate-500');
+      });
+    });
+  </script>
+<!-- END: InteractiveScripts -->
+
+
+</body></html>

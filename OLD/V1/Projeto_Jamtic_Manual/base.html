@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Projeto Jamtic | TI, Infraestrutura & Cibersegurança</title>
+  
+  <meta content="nosniff" http-equiv="X-Content-Type-Options">
+  <meta content="strict-origin-when-cross-origin" name="referrer">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              black: '#080c14',
+              darker: '#0d1322',
+              card: '#111a2e',
+              border: '#1e2d4a',
+              neon: '#00ff9d',
+              cyan: '#00e5ff',
+              alert: '#ff5e00',
+              text: '#94a3b8'
+            }
+          },
+          fontFamily: {
+            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Estilos Globais Customizados */
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .cursor-blink { animation: blink 1s infinite; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #080c14; }
+    ::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00ff9d; }
+    
+    /* Transições do PJAX (Navegação Suave) */
+    .pjax-fade-out { opacity: 0; transform: translateY(4px); transition: all 0.15s ease-out; }
+    .pjax-fade-in { opacity: 1; transform: translateY(0); transition: all 0.2s ease-in; }
+  </style>
+</head>
+<body class="bg-cyber-black text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-cyber-neon selection:text-black relative">
+
+  <!-- Background Grid Decorativo -->
+  <div class="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#1e2d4a_1px,transparent_1px)] [background-size:24px_24px] z-0"></div>
+
+  <!-- Alerta de Segurança: Sem JS -->
+  <noscript>
+    <div class="bg-amber-950/90 border-b border-amber-600/50 text-amber-300 text-xs px-4 py-2 text-center font-bold tracking-wider font-mono z-50 relative">
+      [!] MODO NO-JS ATIVO // NAVEGAÇÃO NATIVA PURA HABILITADA
+    </div>
+  </noscript>
+
+  <!-- ================= CABEÇALHO (HEADER) ================= -->
+  <header class="sticky top-0 z-40 w-full border-b border-cyber-border/80 bg-cyber-black/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a class="flex items-center gap-3 group focus:outline-none" href="index.html">
+        <div class="w-9 h-9 rounded border border-cyber-neon/40 bg-cyber-card flex items-center justify-center text-cyber-neon font-mono text-sm font-bold shadow-[0_0_12px_rgba(0,255,157,0.2)] group-hover:border-cyber-neon transition-colors">
+          >_
+        </div>
+        <div class="flex flex-col">
+          <span class="font-mono font-bold tracking-wider text-slate-100 group-hover:text-cyber-neon transition-colors">
+            PROJETO_JAMTIC<span class="text-cyber-neon cursor-blink">_</span>
+          </span>
+          <span class="text-[10px] font-mono text-cyber-text tracking-widest uppercase">SecOps & Infra Lab</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav aria-label="Navegação Principal" class="hidden md:flex items-center space-x-1 lg:space-x-2 font-mono text-xs" id="nav-desktop">
+        <a class="nav-link px-3 py-1.5 text-cyber-text hover:text-cyber-neon hover:bg-cyber-card rounded transition-colors" href="index.html">01.//Home</a>
+        <a class="nav-link px-3 py-1.5 text-cyber-text hover:text-cyber-neon hover:bg-cyber-card rounded transition-colors" href="projetos.html">02.//Projetos_&_Leituras</a>
+        <a class="nav-link px-3 py-1.5 text-cyber-text hover:text-cyber-neon hover:bg-cyber-card rounded transition-colors" href="eventos.html">03.//Eventos_&_Cursos</a>
+      </nav>
+
+      <!-- Badges e Botão Mobile -->
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2 text-[11px] font-mono border border-cyber-neon/30 bg-cyber-neon/5 px-2.5 py-1 rounded text-cyber-neon">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-pulse"></span>
+          STATUS: SEGURO
+        </div>
+        <button aria-label="Abrir Menu" class="md:hidden p-2 text-cyber-text hover:text-cyber-neon rounded hover:bg-cyber-card" id="mobile-menu-btn">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div class="hidden md:hidden border-t border-cyber-border bg-cyber-black/98 px-4 pt-3 pb-4 space-y-2 font-mono text-sm" id="mobile-menu">
+      <a class="nav-link-mobile block px-3 py-2 rounded text-cyber-text hover:text-cyber-neon hover:bg-cyber-card" href="index.html">01.// Home</a>
+      <a class="nav-link-mobile block px-3 py-2 rounded text-cyber-text hover:text-cyber-neon hover:bg-cyber-card" href="projetos.html">02.// Projetos & Leituras</a>
+      <a class="nav-link-mobile block px-3 py-2 rounded text-cyber-text hover:text-cyber-neon hover:bg-cyber-card" href="eventos.html">03.// Eventos & Cursos</a>
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL (INJETADO AQUI) ================= -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 flex-1 space-y-12 relative z-10 transition-all duration-200" id="main-content">
+    
+    <!-- O CONTEÚDO ESPECÍFICO DE CADA PÁGINA VEM AQUI DENTRO -->
+
+  </main>
+
+  <!-- ================= RODAPÉ (FOOTER) ================= -->
+  <footer class="border-t border-cyber-border bg-cyber-darker/90 py-8 px-4 sm:px-6 lg:px-8 mt-12 font-mono text-xs z-10 relative">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-cyber-text">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-cyber-neon"></span>
+        <span>Projeto Jamtic © 2025. Arquitetura Segura & Infraestrutura Crítica.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-[11px]">
+        <span class="text-slate-400">Ambiente: Produção</span>
+        <span>•</span>
+        <span class="text-slate-400">Proteção: CSP / Zero-Trust</span>
+        <span>•</span>
+        <a class="text-cyber-neon hover:underline" href="#">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPT DE ROTEAMENTO (PJAX SPA) ================= -->
+  <script>
+    function updateActiveNavLinks(targetUrl) {
+      const currentPath = targetUrl.split('/').pop().split('?')[0].split('#')[0] || 'index.html';
+      const normCurrent = (currentPath === '' || currentPath === '/') ? 'index.html' : currentPath;
+
+      document.querySelectorAll('#nav-desktop a.nav-link').forEach(link => {
+        const href = link.getAttribute('href');
+        const normHref = href ? href.split('/').pop().split('?')[0].split('#')[0] : '';
+        if (normHref === normCurrent) {
+          link.className = 'nav-link px-3 py-1.5 rounded text-cyber-neon bg-cyber-card border border-cyber-neon/30 shadow-[0_0_8px_rgba(0,255,157,0.15)] flex items-center gap-1.5';
+          if (!link.querySelector('.nav-dot')) link.insertAdjacentHTML('afterbegin', '<span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-pulse nav-dot"></span>');
+        } else {
+          link.className = 'nav-link px-3 py-1.5 text-cyber-text hover:text-cyber-neon hover:bg-cyber-card rounded transition-colors';
+          const dot = link.querySelector('.nav-dot');
+          if (dot) dot.remove();
+        }
+      });
+
+      document.querySelectorAll('#mobile-menu a.nav-link-mobile').forEach(link => {
+        const href = link.getAttribute('href');
+        const normHref = href ? href.split('/').pop().split('?')[0].split('#')[0] : '';
+        if (normHref === normCurrent) link.className = 'nav-link-mobile block px-3 py-2 rounded text-cyber-neon bg-cyber-card border-l-2 border-cyber-neon';
+        else link.className = 'nav-link-mobile block px-3 py-2 rounded text-cyber-text hover:text-cyber-neon hover:bg-cyber-card';
+      });
+    }
+
+    async function navigatePjax(url, push = true) {
+      const mainContent = document.getElementById('main-content');
+      if (!mainContent) { window.location.href = url; return; }
+      try {
+        mainContent.classList.add('pjax-fade-out');
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+        const htmlText = await response.text();
+        const newDoc = new DOMParser().parseFromString(htmlText, 'text/html');
+        const newMain = newDoc.getElementById('main-content');
+        
+        if (!newMain) { window.location.href = url; return; }
+        if (newDoc.title) document.title = newDoc.title;
+
+        setTimeout(() => {
+          mainContent.innerHTML = newMain.innerHTML;
+          mainContent.classList.remove('pjax-fade-out');
+          mainContent.classList.add('pjax-fade-in');
+          setTimeout(() => mainContent.classList.remove('pjax-fade-in'), 200);
+          
+          if (push) window.history.pushState({ url }, '', url);
+          updateActiveNavLinks(url);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          // Re-inicia o Widget caso seja a Home
+          if (typeof initSocWidget === 'function') initSocWidget();
+        }, 120);
+      } catch (error) {
+        window.location.href = url;
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (!href || e.ctrlKey || e.metaKey || link.target === '_blank' || href.startsWith('#') || href.startsWith('mailto:')) return;
+      const url = new URL(href, window.location.origin);
+      if (url.origin === window.location.origin && url.pathname.endsWith('.html')) {
+        e.preventDefault();
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+        navigatePjax(url.pathname + url.search + url.hash);
+      }
+    });
+
+    window.addEventListener('popstate', () => navigatePjax(window.location.pathname, false));
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateActiveNavLinks(window.location.pathname);
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    });
+  </script>
+</body>
+</html>

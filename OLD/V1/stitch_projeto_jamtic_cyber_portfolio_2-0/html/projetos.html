@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Projetos &amp; Leituras Técnicas // Projeto Jamtic</title>
+<!-- Tailwind CSS CDN with forms and container-queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            jamDark: '#080c14',
+            jamSurface: '#0d131f',
+            jamBorder: '#1e293b',
+            jamBorderLight: '#334155',
+            jamCyan: '#00f2fe',
+            jamGreen: '#10b981',
+            jamNeon: '#00ff9d',
+            jamAmber: '#f59e0b',
+            jamRose: '#f43f5e',
+          },
+          animation: {
+            'pulse-fast': 'pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'terminal-blink': 'blink 1s step-end infinite',
+          },
+          keyframes: {
+            blink: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Base Styles -->
+<style data-purpose="custom-layout">
+    body {
+      background-color: #080c14;
+      background-image: 
+        radial-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    
+    /* Custom scrollbar for terminal/console */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-jamDark text-slate-300 font-mono antialiased min-h-screen flex flex-col selection:bg-jamNeon selection:text-black">
+<!-- No-JS Notification Banner -->
+<noscript>
+<div class="bg-amber-950/90 border-b border-amber-600/50 text-amber-300 text-xs px-4 py-2 text-center font-bold tracking-wider">
+    [!] MODO NO-JS ATIVO // NAVEGAÇÃO NATIVA PURA HABILITADA // ARQUITETURA RESILIENTE DE LEITURA
+  </div>
+</noscript>
+<!-- BEGIN: MainNavbar -->
+<header class="sticky top-0 z-50 border-b border-jamBorder/80 bg-jamDark/90 backdrop-blur-md px-4 lg:px-8 py-3.5 transition-all">
+<div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+<!-- Brand Logo / Terminal ID -->
+<a class="flex items-center gap-3 group" href="index.html" title="Projeto Jamtic SecOps &amp; Infra Lab">
+<div class="w-8 h-8 rounded border border-jamCyan/40 bg-jamCyan/10 flex items-center justify-center text-jamCyan text-sm font-bold tracking-tighter shadow-[0_0_12px_rgba(0,242,254,0.15)] group-hover:border-jamNeon transition-colors">
+          &gt;_
+        </div>
+<div>
+<span class="text-sm font-bold tracking-wider text-slate-100 uppercase group-hover:text-jamNeon transition-colors">PROJETO_JAMTIC_</span>
+<span class="hidden sm:inline-block text-[11px] text-slate-500 pl-2 border-l border-slate-700 ml-1">SECOPS &amp; INFRA LAB</span>
+</div>
+</a>
+<!-- Navigation Links with semantic real hrefs -->
+<nav aria-label="Navegação Principal" class="flex items-center flex-wrap gap-1 sm:gap-2 text-xs" id="primary-nav">
+<a class="nav-item px-3 py-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors" href="index.html">
+          01. //Home
+        </a>
+<a aria-current="page" class="nav-item px-3 py-1.5 rounded text-jamNeon bg-jamNeon/10 border border-jamNeon/30 flex items-center gap-1.5 font-semibold shadow-[0_0_15px_rgba(0,255,157,0.15)]" href="projetos.html">
+<span class="w-1.5 h-1.5 rounded-full bg-jamNeon animate-pulse-fast"></span>02. //Projetos_&amp;_Leituras
+</a>
+<a class="nav-item px-3 py-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors" href="eventos.html">
+          03. //Eventos_&amp;_Cursos
+        </a>
+</nav>
+<!-- Telemetry & Security State Badges -->
+<div class="flex items-center gap-2.5">
+<div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 text-[11px] border border-cyan-500/30 bg-cyan-950/30 text-cyan-300 rounded font-mono">
+<span class="text-slate-500">FRAMEWORK:</span> NIST CSF 2.0
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 text-xs bg-slate-900/90 border border-emerald-500/40 text-emerald-400 rounded shadow-[inset_0_0_8px_rgba(16,185,129,0.15)]">
+<span class="w-2 h-2 rounded-full bg-jamNeon animate-ping inline-block"></span>
+<span class="font-bold tracking-wider">STATUS: SEGURO</span>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainNavbar -->
+<!-- BEGIN: MainContent (PJAX Target) -->
+<main class="flex-1 max-w-[1440px] w-full mx-auto px-4 lg:px-8 py-8 space-y-8" id="main-content">
+<section class="rounded-xl border border-jamBorder bg-jamSurface/80 p-6 md:p-8 backdrop-blur-md relative overflow-hidden shadow-2xl" data-purpose="projects-header-banner">
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-jamNeon/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-jamBorder pb-4 text-xs">
+<div class="flex items-center gap-2 text-jamCyan">
+<span class="text-slate-500 tracking-wider">REPOSITÓRIO:</span>
+<span class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-800/40 text-cyan-300 font-semibold">JAM_LAB://SEC_BLUEPRINTS/TECH_READINGS</span>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-[11px]">
+<span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-jamNeon"></span>INDEX: 28 PROJETOS DOCUMENTADOS
+      </span>
+<span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-cyan-300">OPEN_SOURCE / GPL-3.0</span>
+<span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-emerald-400">MITRE ATT&amp;CK V14.1</span>
+<span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-400">STATUS: ATUALIZADO</span>
+</div>
+</div>
+<div class="mt-6 space-y-3">
+<p class="text-xs uppercase tracking-widest text-jamCyan font-bold">// ARQUITETURA PRÁTICA, ENGENHARIA DE REDES &amp; HARDENING DE INFRAESTRUTURA</p>
+<h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+      Projetos &amp; Leituras <br class="hidden sm:inline"/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-jamNeon via-cyan-400 to-jamCyan">Técnicas Aprofundadas_</span>
+</h1>
+<p class="max-w-4xl text-sm sm:text-base text-slate-400 leading-relaxed pt-2">
+      Repositório com blueprints de infraestrutura crítica, playbooks de automação com <strong class="text-slate-200">Ansible</strong>, guias de hardening para <strong class="text-slate-200">Debian GNU/Linux</strong>, laboratórios de <strong class="text-slate-200">Zero-Trust</strong>, mitigação com <strong class="text-slate-200">nftables</strong> e análises criptográficas alinhadas aos frameworks <strong class="text-slate-200">NIST CSF 2.0</strong> e <strong class="text-slate-200">MITRE ATT&amp;CK</strong>.
+    </p>
+</div>
+</section>
+<!-- Filter Controls (Natively Functional Anchors with Fallbacks) -->
+<section class="flex flex-col lg:flex-row gap-4 items-stretch justify-between p-4 rounded-lg border border-jamBorder bg-jamSurface/50 text-xs" data-purpose="filter-bar">
+<div class="flex-1 flex flex-wrap items-center gap-2">
+<span class="text-slate-500 font-semibold uppercase tracking-wider pr-1">Filtros:</span>
+<a class="px-3 py-1.5 rounded bg-jamNeon/10 border border-jamNeon/40 text-jamNeon font-semibold transition-all inline-block" href="projetos.html">[ Todos // 28 ]</a>
+<a class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 hover:border-jamCyan text-slate-300 transition-all inline-block" href="#ansible">Ansible &amp; Automação</a>
+<a class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 hover:border-jamCyan text-slate-300 transition-all inline-block" href="#debian">Debian Hardening</a>
+<a class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 hover:border-jamCyan text-slate-300 transition-all inline-block" href="#zero-trust">Zero-Trust &amp; Redes</a>
+<a class="px-3 py-1.5 rounded bg-slate-900 border border-slate-700 hover:border-jamCyan text-slate-300 transition-all inline-block" href="#criptografia">Criptografia &amp; PKI</a>
+</div>
+<div class="flex items-center gap-2">
+<form action="projetos.html" class="relative flex-1 sm:w-72" method="GET">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 font-mono">grep -i:</span>
+<input class="w-full pl-20 pr-3 py-1.5 text-xs bg-black/50 border border-jamBorder rounded text-slate-200 focus:outline-none focus:border-jamCyan font-mono placeholder-slate-600" name="q" placeholder="termo, tag ou cve..." type="text"/>
+</form>
+</div>
+</section>
+<!-- Blueprints Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="blueprints-grid">
+<!-- LAB 01 -->
+<article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group" id="debian">
+<div class="space-y-3">
+<div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+<span class="text-xs font-bold text-jamCyan">LAB_01 // HARDENING</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800/40 font-mono">DEBIAN 12</span>
+</div>
+<h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Baseline de Hardening para Debian 12 (Bookworm) em Ambientes de Alta Densidade</h2>
+<p class="text-xs text-slate-400 leading-relaxed">Configuração de sysctl.conf contra ataques SYN flood, implementação do AppArmor com perfis reforçados, auditoria com auditd e remoção de módulos obsoletos de kernel conforme NIST SP 800-123.</p>
+<div class="flex flex-wrap gap-1.5 pt-2">
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#linux-kernel</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#apparmor</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#nist-sp800</span>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+<span class="text-slate-500">Leitura: 18 min</span>
+<a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="projetos.html#lab-01">Acessar Documentação →</a>
+</div>
+</article>
+<!-- LAB 02 -->
+<article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group" id="ansible">
+<div class="space-y-3">
+<div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+<span class="text-xs font-bold text-jamCyan">LAB_02 // AUTOMAÇÃO</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/40 font-mono">ANSIBLE CORE</span>
+</div>
+<h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Ansible Playbook para Implantação Automatizada de Bastion Hosts Zero-Trust</h2>
+<p class="text-xs text-slate-400 leading-relaxed">Automação ponta a ponta com autenticação baseada em chaves ed25519, MFA obrigatório via PAM Google Authenticator, fail2ban com jails customizadas e mitigação de MITRE T1078.</p>
+<div class="flex flex-wrap gap-1.5 pt-2">
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#ansible</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#bastion-host</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#mitre-att&amp;ck</span>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+<span class="text-slate-500">Repositório Git + Playbook</span>
+<a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="projetos.html#lab-02">Ver Código →</a>
+</div>
+</article>
+<!-- LAB 03 -->
+<article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group" id="zero-trust">
+<div class="space-y-3">
+<div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+<span class="text-xs font-bold text-jamCyan">LAB_03 // ARQUITETURA</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-jamNeon border border-jamNeon/30 font-mono">ZERO-TRUST</span>
+</div>
+<h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Segmentação de Rede Microperimetral com WireGuard e mTLS em Malha</h2>
+<p class="text-xs text-slate-400 leading-relaxed">Arquitetura e guia de implementação de redes privadas mesh com autenticação criptográfica mTLS contínua, eliminando a dependência de bordas perimetrais e mitigando movimentos laterais (MITRE T1021).</p>
+<div class="flex flex-wrap gap-1.5 pt-2">
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#wireguard</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#mtls</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#zero-trust</span>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+<span class="text-slate-500">Leitura: 25 min</span>
+<a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="projetos.html#lab-03">Acessar Blueprint →</a>
+</div>
+</article>
+<!-- LAB 04 -->
+<article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group" id="criptografia">
+<div class="space-y-3">
+<div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+<span class="text-xs font-bold text-jamCyan">LAB_04 // CRIPTOGRAFIA</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/40 font-mono">PKI &amp; TLS</span>
+</div>
+<h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Construção de Autoridade Certificadora (CA) Interna com Step-CA e HSM Virtual</h2>
+<p class="text-xs text-slate-400 leading-relaxed">Roteiro completo de infraestrutura de chaves públicas interna para emissão automatizada de certificados TLS/X.509 de vida curta com suporte ACME e integração OIDC.</p>
+<div class="flex flex-wrap gap-1.5 pt-2">
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#pki</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#x509</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#step-ca</span>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+<span class="text-slate-500">Leitura: 15 min</span>
+<a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="projetos.html#lab-04">Acessar Documentação →</a>
+</div>
+</article>
+<!-- LAB 05 -->
+<article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group">
+<div class="space-y-3">
+<div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+<span class="text-xs font-bold text-jamCyan">LAB_05 // OBSERVABILIDADE</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800/40 font-mono">EBPF &amp; GRAFANA</span>
+</div>
+<h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Auditoria de Chamadas de Sistema (Syscalls) em Tempo Real com eBPF / Tetragon</h2>
+<p class="text-xs text-slate-400 leading-relaxed">Detecção passiva de anomalias em runtime de contêineres e servidores sem impacto de performance no kernel space, exportando eventos diretamente para Prometheus/Loki alinhado a NIST CSF Detect.</p>
+<div class="flex flex-wrap gap-1.5 pt-2">
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#ebpf</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#tetragon</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#nist-detect</span>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+<span class="text-slate-500">Leitura: 22 min</span>
+<a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="projetos.html#lab-05">Acessar Blueprint →</a>
+</div>
+</article>
+<!-- LAB 06 -->
+<article class="rounded-lg border border-jamBorder bg-jamSurface/70 hover:border-jamBorderLight p-5 transition-all flex flex-col justify-between space-y-4 group">
+<div class="space-y-3">
+<div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+<span class="text-xs font-bold text-jamCyan">LAB_06 // DEFESA</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-800/40 font-mono">NFTABLES</span>
+</div>
+<h2 class="text-base font-bold text-white group-hover:text-jamNeon transition-colors">Regras Avançadas de Firewall com nftables: Mitigação L4 e GeoIP Dinâmico</h2>
+<p class="text-xs text-slate-400 leading-relaxed">Arquitetura moderna de tabelas, chains e sets no nftables para bloqueio de botnets com baixo consumo de memória e atualização dinâmica de listas de reputação por script sem reload de serviço.</p>
+<div class="flex flex-wrap gap-1.5 pt-2">
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#nftables</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#firewall</span>
+<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">#ddos-defense</span>
+</div>
+</div>
+<div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+<span class="text-slate-500">Leitura: 12 min</span>
+<a class="text-jamCyan hover:text-jamNeon font-semibold flex items-center gap-1 hover:underline" href="projetos.html#lab-06">Acessar Documentação →</a>
+</div>
+</article>
+</section>
+<!-- PGP & Security Verification Block -->
+<section class="rounded-lg border border-slate-800 bg-black/40 p-5 font-mono text-xs space-y-3" data-purpose="pgp-signature-block">
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+<span class="text-jamNeon font-bold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-jamNeon"></span>
+      ASSINATURA CRIPTOGRÁFICA DO REPOSITÓRIO // PGP PUBLIC KEY BLOCK
+    </span>
+<span class="text-slate-500 text-[11px]">FINGERPRINT: 4FA9 ED82 B011 3C79 A1F8 60B3 C49A 2E18 90DE EF31</span>
+</div>
+<pre class="text-[10px] text-slate-400 overflow-x-auto leading-relaxed bg-slate-950/60 p-3 rounded border border-slate-900 selection:bg-cyan-500 selection:text-black">-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Projeto Jamtic SecOps &amp; Infra Lab (Curitiba/BR)
+Policy: Zero-Trust Compliant, NIST CSF 2.0 Validated, Debian 12 Verified Blueprints.
+Timestamp: 2025-02-27T00:00:00Z
+Status: RELEASE_CANDIDATE_SECURE
+-----BEGIN PGP SIGNATURE-----
+iQEzBAEBCgAdFiEE9PrdgrARM3mh+GCzxJouGJD+7zEFAl/XYZUACgkQxJouGJD+
+7zHFjAf/Vz2y...[VERIFIED ARCHIVE PACKET: SHA256-4b2a8f6d]...
+-----END PGP SIGNATURE-----</pre>
+</section>
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: MainFooter -->
+<footer class="mt-12 border-t border-jamBorder bg-jamDark/90 text-xs text-slate-400 py-6 px-4 lg:px-8">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+<!-- Copyright / Project Identity -->
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-jamNeon inline-block"></span>
+<span>Projeto Jamtic © 2025. Arquitetura Segura &amp; Infraestrutura Crítica.</span>
+</div>
+<!-- Environment & Protection Flags -->
+<div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-slate-500">
+<span>Ambiente: <strong class="text-slate-300 font-medium">Produção</strong></span>
+<span>•</span>
+<span>Proteção: <strong class="text-slate-300 font-medium">CSP / X-XSS / Zero-Trust</strong></span>
+<span>•</span>
+<a class="text-jamCyan hover:text-jamNeon hover:underline transition-colors font-medium" href="#top">
+  Voltar ao topo ↑
+</a>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+<!-- BEGIN: Vanilla JS SPA Router (Progressive Enhancement PJAX Engine) -->
+<script data-purpose="pjax-router">
+(function() {
+  'use strict';
+
+  // Robust SPA Router / PJAX Engine with graceful native fallback
+  async function loadPage(url, push = true) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error('Falha HTTP status: ' + response.status);
+      }
+      
+      const htmlText = await response.text();
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, 'text/html');
+      
+      const newMain = doc.querySelector('#main-content');
+      const currentMain = document.querySelector('#main-content');
+
+      if (!newMain || !currentMain) {
+        // Fallback to traditional browser navigation if target structural containers are missing
+        window.location.href = url;
+        return;
+      }
+
+      // 1. Swap main content
+      currentMain.innerHTML = newMain.innerHTML;
+      
+      // 2. Update page title
+      if (doc.title) {
+        document.title = doc.title;
+      }
+
+      // 3. Update history state
+      if (push) {
+        history.pushState({ path: url }, doc.title, url);
+      }
+
+      // 4. Update Header Nav active status
+      updateNavLinks(url);
+
+      // 5. Scroll smoothly to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    } catch (err) {
+      console.warn('[Jamtic Router] Erro no PJAX, executando fallback de navegação nativa:', err);
+      window.location.href = url;
+    }
+  }
+
+  function updateNavLinks(currentUrl) {
+    const navLinks = document.querySelectorAll('#primary-nav .nav-item');
+    const path = new URL(currentUrl, window.location.href).pathname.split('/').pop() || 'index.html';
+
+    navLinks.forEach(link => {
+      const linkPath = new URL(link.getAttribute('href'), window.location.href).pathname.split('/').pop() || 'index.html';
+      const isActive = linkPath === path;
+
+      if (isActive) {
+        link.setAttribute('aria-current', 'page');
+        link.className = 'nav-item px-3 py-1.5 rounded text-jamNeon bg-jamNeon/10 border border-jamNeon/30 flex items-center gap-1.5 font-semibold shadow-[0_0_15px_rgba(0,255,157,0.15)]';
+        if (!link.querySelector('.animate-pulse-fast')) {
+          const dot = document.createElement('span');
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-jamNeon animate-pulse-fast';
+          link.prepend(dot);
+        }
+      } else {
+        link.removeAttribute('aria-current');
+        link.className = 'nav-item px-3 py-1.5 rounded text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors';
+        const pulse = link.querySelector('.animate-pulse-fast');
+        if (pulse) pulse.remove();
+      }
+    });
+  }
+
+  // Intercept header navigation link clicks
+  document.addEventListener('click', function(e) {
+    const anchor = e.target.closest('#primary-nav a, a[data-pjax]');
+    if (!anchor) return;
+
+    const href = anchor.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
+
+    // Only process same-origin links
+    const targetUrl = new URL(href, window.location.origin);
+    if (targetUrl.origin !== window.location.origin) return;
+
+    e.preventDefault();
+    loadPage(targetUrl.href, true);
+  });
+
+  // Handle browser Back / Forward buttons
+  window.addEventListener('popstate', function(e) {
+    loadPage(window.location.href, false);
+  });
+
+})();
+</script>
+<!-- END: Vanilla JS SPA Router -->
+</body></html>

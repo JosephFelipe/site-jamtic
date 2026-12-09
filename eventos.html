@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventos, Cursos &amp; Workshops | Projeto Jamtic</title>
+  <meta name="description" content="Agenda de eventos, treinamentos práticos e workshops técnicos em infraestrutura e cibersegurança do Projeto Jamtic.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.js-only { display: none !important; }</style></noscript>
+</head>
+<body id="topo">
+
+  <noscript>
+    <div class="nojs-banner">
+      [MODO SEGURO NO-JS ATIVO] Agenda completa disponível em HTML/CSS puro.
+    </div>
+  </noscript>
+
+  <!-- CABEÇALHO PADRONIZADO -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">&gt;_</span>
+        <span>
+          <span class="brand-title">PROJETO_JAMTIC<span class="cursor-blink">_</span></span>
+          <span class="brand-sub">SecOps &amp; Infra Lab</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação Principal">
+        <a class="nav-link" href="index.html">01.//Home</a>
+        <a class="nav-link" href="projetos.html">02.//Projetos_&amp;_Leituras</a>
+        <a class="nav-link active" aria-current="page" href="eventos.html"><span class="dot dot-pulse"></span>03.//Eventos_&amp;_Cursos</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="status-pill"><span class="dot dot-pulse"></span>STATUS: SEGURO</div>
+        <details class="mobile-nav">
+          <summary aria-label="Abrir Menu">MENU ☰</summary>
+          <div class="mobile-drawer">
+            <a class="nav-link" href="index.html">01.// Home</a>
+            <a class="nav-link" href="projetos.html">02.// Projetos &amp; Leituras</a>
+            <a class="nav-link active" aria-current="page" href="eventos.html">03.// Eventos &amp; Cursos</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO DA PÁGINA -->
+    <section class="panel">
+      <div class="panel-meta">
+        <span>ACADEMY_REGISTRY :: TREINAMENTOS_E_WORKSHOPS</span>
+        <span class="kv-neon">STATUS: AGENDA_ATIVA</span>
+      </div>
+
+      <span class="eyebrow">// Capacitação Técnica Hands-On</span>
+      <h1>
+        Eventos, Cursos &amp;<br>
+        <span class="text-gradient">Workshops Técnicos</span><span class="cursor-blink">_</span>
+      </h1>
+      <p class="lead">
+        Treinamentos práticos voltados para infraestrutura resiliente, hardening Linux, mitigação ativa de ameaças
+        e resposta a incidentes. Laboratórios com cenários próximos à realidade corporativa.
+      </p>
+    </section>
+
+    <!-- FILTROS DE EVENTOS -->
+    <section class="filter-bar" aria-label="Filtrar Eventos">
+      <div class="filter-group">
+        <a class="btn btn-active" href="#topo" data-filter-btn="all">[ Todos (4) ]</a>
+        <a class="btn" href="#workshops" data-filter-btn="workshop">[ Workshops (2) ]</a>
+        <a class="btn" href="#webinars" data-filter-btn="webinar">[ Webinars (1) ]</a>
+        <a class="btn" href="#formacoes" data-filter-btn="formacao">[ Formações SOC (1) ]</a>
+      </div>
+      <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+        FUSO PADRÃO: <strong style="color: var(--cyan);">BRT (UTC-3)</strong>
+      </span>
+    </section>
+
+    <!-- GRADE DE EVENTOS -->
+    <section class="grid-2">
+      <!-- CARD 1 -->
+      <article class="card" id="workshops" data-category="workshop">
+        <div>
+          <div class="card-head">
+            <span class="tag tag-neon">CONFIRMADO</span>
+            <span>WORKSHOP PRÁTICO • SLOTS: 14/25</span>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--cyan); margin-bottom: 0.5rem;">
+            A DEFINIR • 19:30 BRT • VIRTUAL LAB / LIVE
+          </p>
+          <h3>Workshop: Hardening de Servidores Linux &amp; Auditoria Lynis</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Hands-on focado em produção: SELinux/AppArmor em modo enforcing, auditoria automatizada com Lynis, SSH com chaves FIDO2 e redução da superfície de ataque.
+          </p>
+          <div class="tags">
+            <span class="tag tag-cyan">#Linux</span>
+            <span class="tag tag-cyan">#Lynis</span>
+            <span class="tag tag-cyan">#FIDO2</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span style="color: var(--text-muted);">Nível: Intermediário</span>
+          <a class="btn btn-primary" href="mailto:contato@jamtic.com.br?subject=Interesse%20Workshop%20Hardening%20Linux">Inscrever-se →</a>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="card" id="webinars" data-category="webinar">
+        <div>
+          <div class="card-head">
+            <span class="tag tag-amber">ABERTO</span>
+            <span>WEBINAR TÉCNICO • ACESSO LIVRE</span>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--cyan); margin-bottom: 0.5rem;">
+            A DEFINIR • 20:00 BRT • TRANSMISSÃO ONLINE
+          </p>
+          <h3>Webinar: Resposta a Incidentes de Ransomware</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Ciclo de vida forense de um incidente: isolamento imediato de hosts, identificação de canais C2, erradicação de persistência e recuperação via backups imutáveis.
+          </p>
+          <div class="tags">
+            <span class="tag tag-cyan">#IncidentResponse</span>
+            <span class="tag tag-cyan">#Ransomware</span>
+            <span class="tag tag-cyan">#Forensics</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span style="color: var(--text-muted);">Requisitos: TCP/IP Básico</span>
+          <a class="btn btn-cyan" href="mailto:contato@jamtic.com.br?subject=Interesse%20Webinar%20Ransomware">Solicitar Link →</a>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="card" id="formacoes" data-category="formacao">
+        <div>
+          <div class="card-head">
+            <span class="tag tag-cyan">IMERSIVO</span>
+            <span>FORMAÇÃO SOC • 40 HORAS</span>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--cyan); margin-bottom: 0.5rem;">
+            PRÓXIMA TURMA • VAGAS LIMITADAS
+          </p>
+          <h3>Curso Prático: SOC Analyst Tier 1 &amp; Análise de Logs</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Taxonomia MITRE ATT&amp;CK, criação de regras Sigma para SIEM (Elastic/Wazuh), inspeção de PCAPs no Wireshark e triagem de alertas EDR em cenários reais.
+          </p>
+          <div class="tags">
+            <span class="tag tag-cyan">#SOC</span>
+            <span class="tag tag-cyan">#MITRE_ATT&amp;CK</span>
+            <span class="tag tag-cyan">#Wazuh</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span style="color: var(--neon);">Lab SIEM Incluso</span>
+          <a class="btn btn-cyan" href="mailto:contato@jamtic.com.br?subject=Ementa%20Curso%20SOC%20Tier%201">Ver Ementa →</a>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="card" data-category="workshop">
+        <div>
+          <div class="card-head">
+            <span class="tag tag-neon">CONFIRMADO</span>
+            <span>LABORATÓRIO AO VIVO • SLOTS: 20/25</span>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--cyan); margin-bottom: 0.5rem;">
+            A DEFINIR • 19:00 BRT • LIVE LAB &amp; BLUEPRINTS
+          </p>
+          <h3>Workshop: Arquitetura Zero Trust com WireGuard e MFA</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Construção de gateways seguros com túneis WireGuard isolados, autenticação TOTP e regras dinâmicas no nftables com telemetria contínua.
+          </p>
+          <div class="tags">
+            <span class="tag tag-cyan">#ZeroTrust</span>
+            <span class="tag tag-cyan">#WireGuard</span>
+            <span class="tag tag-cyan">#nftables</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span style="color: var(--text-muted);">Nível: Intermediário/Avançado</span>
+          <a class="btn btn-primary" href="mailto:contato@jamtic.com.br?subject=Interesse%20Workshop%20WireGuard">Inscrever-se →</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- RODAPÉ PADRONIZADO -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span class="dot"></span>
+        <span>Projeto Jamtic © 2026. Arquitetura Segura &amp; Infraestrutura Crítica.</span>
+      </div>
+      <div class="footer-meta">
+        <span>Ambiente: <strong style="color: var(--text-white);">Produção</strong></span>
+        <span>•</span>
+        <span>Proteção: <strong style="color: var(--text-white);">CSP / Zero-Trust</strong></span>
+        <span>•</span>
+        <a class="link-action" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
