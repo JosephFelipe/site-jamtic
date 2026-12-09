@@ -120,7 +120,13 @@ async function fetchWithTimeout(url: string, ms: number): Promise<Response> {
 }
 
 async function detectPublicIp(): Promise<{ ip: string; edge: string; reportEdge: string }> {
-  if (window.location.protocol.startsWith('http')) {
+  const host = window.location.hostname;
+  const skipCloudflareTrace =
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host.endsWith('.github.io');
+
+  if (window.location.protocol.startsWith('http') && !skipCloudflareTrace) {
     try {
       const res = await fetchWithTimeout('/cdn-cgi/trace', 3000);
       if (res.ok) {
