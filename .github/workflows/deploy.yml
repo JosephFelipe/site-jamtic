@@ -27,6 +27,13 @@ jobs:
         with:
           node-version: 'lts/*'
 
+      - name: Upload built site artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-jamtic-dist
+          path: dist/
+          if-no-files-found: error
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
