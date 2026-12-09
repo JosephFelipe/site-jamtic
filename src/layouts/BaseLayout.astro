@@ -1,0 +1,117 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPage: 'home' | 'projetos' | 'eventos';
+  nojsBannerText: string;
+}
+
+const { title, description, currentPage, nojsBannerText } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <noscript><style>.js-only { display: none !important; }</style></noscript>
+</head>
+<body id="topo">
+
+  <noscript>
+    <div class="nojs-banner">
+      {nojsBannerText}
+    </div>
+  </noscript>
+
+  <!-- CABEÇALHO PADRONIZADO -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-icon">&gt;_</span>
+        <span>
+          <span class="brand-title">PROJETO_JAMTIC<span class="cursor-blink">_</span></span>
+          <span class="brand-sub">SecOps &amp; Infra Lab</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação Principal">
+        <a
+          class:list={['nav-link', { active: currentPage === 'home' }]}
+          aria-current={currentPage === 'home' ? 'page' : undefined}
+          href="/"
+        >
+          {currentPage === 'home' && <span class="dot dot-pulse"></span>}01.//Home
+        </a>
+        <a
+          class:list={['nav-link', { active: currentPage === 'projetos' }]}
+          aria-current={currentPage === 'projetos' ? 'page' : undefined}
+          href="/projetos"
+        >
+          {currentPage === 'projetos' && <span class="dot dot-pulse"></span>}02.//Projetos_&amp;_Leituras
+        </a>
+        <a
+          class:list={['nav-link', { active: currentPage === 'eventos' }]}
+          aria-current={currentPage === 'eventos' ? 'page' : undefined}
+          href="/eventos"
+        >
+          {currentPage === 'eventos' && <span class="dot dot-pulse"></span>}03.//Eventos_&amp;_Cursos
+        </a>
+      </nav>
+
+      <div class="header-right">
+        <div class="status-pill"><span class="dot dot-pulse"></span>STATUS: SEGURO</div>
+        <details class="mobile-nav">
+          <summary aria-label="Abrir Menu">MENU ☰</summary>
+          <div class="mobile-drawer">
+            <a
+              class:list={['nav-link', { active: currentPage === 'home' }]}
+              aria-current={currentPage === 'home' ? 'page' : undefined}
+              href="/"
+            >01.// Home</a>
+            <a
+              class:list={['nav-link', { active: currentPage === 'projetos' }]}
+              aria-current={currentPage === 'projetos' ? 'page' : undefined}
+              href="/projetos"
+            >02.// Projetos &amp; Leituras</a>
+            <a
+              class:list={['nav-link', { active: currentPage === 'eventos' }]}
+              aria-current={currentPage === 'eventos' ? 'page' : undefined}
+              href="/eventos"
+            >03.// Eventos &amp; Cursos</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <slot />
+  </main>
+
+  <!-- RODAPÉ PADRONIZADO -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span class="dot"></span>
+        <span>Projeto Jamtic © 2026. Arquitetura Segura &amp; Infraestrutura Crítica.</span>
+      </div>
+      <div class="footer-meta">
+        <span>Ambiente: <strong style="color: var(--text-white);">Produção</strong></span>
+        <span>•</span>
+        <span>Proteção: <strong style="color: var(--text-white);">CSP / Zero-Trust</strong></span>
+        <span>•</span>
+        <a class="link-action" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

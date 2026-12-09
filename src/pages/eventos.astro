@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventsExplorer from '../components/EventsExplorer';
+import { eventFilters, events } from '../data/events';
+---
+
+<BaseLayout
+  title="Eventos, Cursos & Workshops | Projeto Jamtic"
+  description="Agenda de eventos, treinamentos práticos e workshops técnicos em infraestrutura e cibersegurança do Projeto Jamtic."
+  currentPage="eventos"
+  nojsBannerText="[MODO SEGURO NO-JS ATIVO] Agenda completa disponível em HTML/CSS puro."
+>
+  <!-- HERO DA PÁGINA -->
+  <section class="panel">
+    <div class="panel-meta">
+      <span>ACADEMY_REGISTRY :: TREINAMENTOS_E_WORKSHOPS</span>
+      <span class="kv-neon">STATUS: AGENDA_ATIVA</span>
+    </div>
+
+    <span class="eyebrow">// Capacitação Técnica Hands-On</span>
+    <h1>
+      Eventos, Cursos &amp;<br>
+      <span class="text-gradient">Workshops Técnicos</span><span class="cursor-blink">_</span>
+    </h1>
+    <p class="lead">
+      Treinamentos práticos voltados para infraestrutura resiliente, hardening Linux, mitigação ativa de ameaças
+      e resposta a incidentes. Laboratórios com cenários próximos à realidade corporativa.
+    </p>
+  </section>
+
+  <!-- FILTROS + GRADE (STATIC NO-JS + HYDRATED ISLAND) -->
+  <EventsExplorer client:load filters={eventFilters} items={events} />
+</BaseLayout>

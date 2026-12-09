@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectsExplorer from '../components/ProjectsExplorer';
+import { projectFilters, projects } from '../data/projects';
+---
+
+<BaseLayout
+  title="Projetos & Leituras Técnicas | Projeto Jamtic"
+  description="Repositório de blueprints de infraestrutura, hardening Debian, Ansible, Zero Trust e leituras recomendadas."
+  currentPage="projetos"
+  nojsBannerText="[MODO SEGURO NO-JS ATIVO] Navegação e âncoras de categoria 100% operacionais em HTML/CSS puro."
+>
+  <!-- HERO DA PÁGINA -->
+  <section class="panel">
+    <div class="panel-meta">
+      <span>REPOSITÓRIO: <strong style="color: var(--cyan);">JAM_LAB://SEC_BLUEPRINTS</strong></span>
+      <span>FRAMEWORK: NIST CSF 2.0 // MITRE ATT&amp;CK</span>
+    </div>
+
+    <span class="eyebrow">// Arquitetura Prática, Hardening &amp; Referências</span>
+    <h1>
+      Projetos &amp; Leituras<br>
+      <span class="text-gradient">Técnicas Aprofundadas</span><span class="cursor-blink">_</span>
+    </h1>
+    <p class="lead">
+      Blueprints de infraestrutura crítica, playbooks Ansible, guias de hardening para Debian GNU/Linux,
+      laboratórios de Zero Trust e links oficiais recomendados para estudo contínuo.
+    </p>
+  </section>
+
+  <!-- FILTROS + GRADE (STATIC NO-JS + HYDRATED ISLAND) -->
+  <ProjectsExplorer client:load filters={projectFilters} items={projects} />
+
+  <!-- BLOCO PGP -->
+  <section class="panel" style="padding: 1.25rem;">
+    <div class="panel-meta" style="margin-bottom: 0.75rem; padding-bottom: 0.65rem;">
+      <span class="kv-neon">ASSINATURA DO REPOSITÓRIO // PGP PUBLIC KEY BLOCK</span>
+      <span>FINGERPRINT: 4FA9 ED82 B011 3C79 A1F8 60B3</span>
+    </div>
+    <pre class="pgp-block">-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Projeto Jamtic SecOps &amp; Infra Lab (Curitiba/BR)
+Policy: Zero-Trust Compliant, Progressive Enhancement (No-JS Ready), NIST CSF 2.0.
+Status: ACTIVE_PORTFOLIO
+-----END PGP SIGNATURE-----</pre>
+  </section>
+</BaseLayout>
