@@ -9,6 +9,10 @@ interface Props {
 }
 
 const { title, description, currentPage, nojsBannerText } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const homeHref = `${base}/`;
+const projetosHref = `${base}/projetos`;
+const eventosHref = `${base}/eventos`;
 ---
 
 <!DOCTYPE html>
@@ -35,7 +39,7 @@ const { title, description, currentPage, nojsBannerText } = Astro.props;
   <!-- CABEÇALHO PADRONIZADO -->
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="/">
+      <a class="brand" href={homeHref}>
         <span class="brand-icon">&gt;_</span>
         <span>
           <span class="brand-title">PROJETO_JAMTIC<span class="cursor-blink">_</span></span>
@@ -47,21 +51,21 @@ const { title, description, currentPage, nojsBannerText } = Astro.props;
         <a
           class:list={['nav-link', { active: currentPage === 'home' }]}
           aria-current={currentPage === 'home' ? 'page' : undefined}
-          href="/"
+          href={homeHref}
         >
           {currentPage === 'home' && <span class="dot dot-pulse"></span>}01.//Home
         </a>
         <a
           class:list={['nav-link', { active: currentPage === 'projetos' }]}
           aria-current={currentPage === 'projetos' ? 'page' : undefined}
-          href="/projetos"
+          href={projetosHref}
         >
           {currentPage === 'projetos' && <span class="dot dot-pulse"></span>}02.//Projetos_&amp;_Leituras
         </a>
         <a
           class:list={['nav-link', { active: currentPage === 'eventos' }]}
           aria-current={currentPage === 'eventos' ? 'page' : undefined}
-          href="/eventos"
+          href={eventosHref}
         >
           {currentPage === 'eventos' && <span class="dot dot-pulse"></span>}03.//Eventos_&amp;_Cursos
         </a>
@@ -75,17 +79,17 @@ const { title, description, currentPage, nojsBannerText } = Astro.props;
             <a
               class:list={['nav-link', { active: currentPage === 'home' }]}
               aria-current={currentPage === 'home' ? 'page' : undefined}
-              href="/"
+              href={homeHref}
             >01.// Home</a>
             <a
               class:list={['nav-link', { active: currentPage === 'projetos' }]}
               aria-current={currentPage === 'projetos' ? 'page' : undefined}
-              href="/projetos"
+              href={projetosHref}
             >02.// Projetos &amp; Leituras</a>
             <a
               class:list={['nav-link', { active: currentPage === 'eventos' }]}
               aria-current={currentPage === 'eventos' ? 'page' : undefined}
-              href="/eventos"
+              href={eventosHref}
             >03.// Eventos &amp; Cursos</a>
           </div>
         </details>

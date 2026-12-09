@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocTelemetryIsland from '../components/SocTelemetryIsland';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const projetosHref = `${base}/projetos`;
+const eventosHref = `${base}/eventos`;
 ---
 
 <BaseLayout
@@ -58,7 +62,7 @@ import SocTelemetryIsland from '../components/SocTelemetryIsland';
           laboratórios Zero Trust e recomendações de leitura essenciais da comunidade.
         </p>
       </div>
-      <a class="btn btn-primary" href="/projetos">Ver Projetos &amp; Leituras →</a>
+      <a class="btn btn-primary" href={projetosHref}>Ver Projetos &amp; Leituras →</a>
     </div>
   </section>
 
@@ -69,7 +73,7 @@ import SocTelemetryIsland from '../components/SocTelemetryIsland';
         <span class="diamond"></span>
         <h2>Calendário de Eventos &amp; Cursos</h2>
       </div>
-      <a class="link-action" href="/eventos">Ver agenda completa →</a>
+      <a class="link-action" href={eventosHref}>Ver agenda completa →</a>
     </div>
 
     <div class="stack">
@@ -84,7 +88,7 @@ import SocTelemetryIsland from '../components/SocTelemetryIsland';
             Hands-on em ambiente de produção: AppArmor/SELinux, auditoria automatizada com Lynis, SSH via chaves FIDO2 e redução de superfície de ataque.
           </p>
         </div>
-        <a class="btn btn-cyan" href="/eventos">Detalhes →</a>
+        <a class="btn btn-cyan" href={eventosHref}>Detalhes →</a>
       </article>
 
       <article class="card card-row">
@@ -98,7 +102,7 @@ import SocTelemetryIsland from '../components/SocTelemetryIsland';
             Isolamento rápido de hosts, caça a conexões C2, mitigação de persistência e restauração segura com backups imutáveis.
           </p>
         </div>
-        <a class="btn btn-cyan" href="/eventos">Detalhes →</a>
+        <a class="btn btn-cyan" href={eventosHref}>Detalhes →</a>
       </article>
     </div>
   </section>
